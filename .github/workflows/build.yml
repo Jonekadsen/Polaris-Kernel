@@ -1,0 +1,44 @@
+name: Polaris
+on:
+  push:
+    branches: [baseline-4.9.186]
+    paths-ignore: ['docs/**', '*.md']
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [Release, Debug]
+        default: Release
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .work/tc
+          key: clang13-${{ hashFiles('sources.lock') }}
+      - name: 编译并验证
+        shell: bash
+        env:
+          VERBOSE: ${{ inputs.mode == 'Debug' && '1' || '0' }}
+        run: |
+          mkdir dist
+          {
+            sudo apt-get update
+            sudo apt-get install -y bc flex bison libssl-dev device-tree-compiler libelf-dev zstd gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi
+            dpkg-query -W >dist/packages.txt
+            bash scripts/build.sh
+          } > >(tee dist/build.log) 2>&1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: polaris-4.9.186-ksu-${{ github.run_id }}-${{ github.run_attempt }}
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
