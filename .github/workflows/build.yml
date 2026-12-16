@@ -5,6 +5,10 @@ on:
     paths-ignore: ['docs/**', '*.md']
   workflow_dispatch:
     inputs:
+      prerelease:
+        description: 创建未经真机验证的实验预发布
+        type: boolean
+        default: false
       mode:
         type: choice
         options: [Release, Debug]
@@ -16,29 +20,66 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 100
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        id: tc
         with:
-          path: .work/tc
-          key: clang13-${{ hashFiles('sources.lock') }}
+          path: .work/tc/.git
+          key: clang13-git-${{ hashFiles('sources.lock') }}
+      - name: 获取锁定工具链
+        shell: bash
+        run: |
+          mkdir dist
+          bash scripts/toolchain.sh 2>&1 | tee dist/toolchain.log
+      - uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        if: steps.tc.outputs.cache-hit != 'true'
+        with:
+          path: .work/tc/.git
+          key: ${{ steps.tc.outputs.cache-primary-key }}
       - name: 编译并验证
         shell: bash
         env:
           VERBOSE: ${{ inputs.mode == 'Debug' && '1' || '0' }}
         run: |
-          mkdir dist
           {
             sudo apt-get update
             sudo apt-get install -y bc flex bison libssl-dev device-tree-compiler libelf-dev zstd gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi
             dpkg-query -W >dist/packages.txt
+            shellcheck scripts/*.sh patches/*/*.sh
             bash scripts/build.sh
+            cat dist/manifest.json
+            cat dist/SHA256SUMS
+            tar -tzf dist/modules.tar.gz
           } > >(tee dist/build.log) 2>&1
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
           name: polaris-4.9.186-ksu-${{ github.run_id }}-${{ github.run_attempt }}
           path: dist/
           include-hidden-files: true
           if-no-files-found: error
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.prerelease && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: polaris-4.9.186-ksu-${{ github.run_id }}-${{ github.run_attempt }}
+          path: package
+      - name: 发布实验基线
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd package
+          sha256sum -c SHA256SUMS
+          tar -czf ../polaris-evidence.tar.gz .config *.log *.txt *.lock *.map *.symvers *.diff *.json
+          gh release create "polaris-4.9.186-ksu-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --notes "实验基线，仅通过编译检查。未经真机测试，Boot 容量及 vendor 兼容性未知。源码与复现说明见该标签的 sources.lock 和 README。" \
+            ./*.zip Image.gz-dtb SHA256SUMS manifest.json modules.tar.gz ../polaris-evidence.tar.gz

@@ -1,0 +1,19 @@
+warning: Makefile has type 100755, expected 100644
+error: patch failed: Makefile:515
+error: Makefile: patch does not apply
+error: patch failed: drivers/edac/edac_mc_sysfs.c:45
+error: drivers/edac/edac_mc_sysfs.c: patch does not apply
+error: patch failed: drivers/tty/serial/msm_serial.c:391
+error: drivers/tty/serial/msm_serial.c: patch does not apply
+warning: drivers/usb/gadget/function/f_fs.c has type 100755, expected 100644
+error: patch failed: drivers/usb/gadget/function/f_fs.c:1101
+error: drivers/usb/gadget/function/f_fs.c: patch does not apply
+error: patch failed: fs/ext4/dir.c:106
+error: fs/ext4/dir.c: patch does not apply
+warning: fs/f2fs/segment.c has type 100755, expected 100644
+warning: include/linux/sched.h has type 100755, expected 100644
+error: patch failed: include/net/tcp.h:1512
+error: include/net/tcp.h: patch does not apply
+error: patch failed: net/ipv4/tcp.c:2312
+error: net/ipv4/tcp.c: patch does not apply
+warning: net/xfrm/xfrm_user.c has type 100755, expected 100644

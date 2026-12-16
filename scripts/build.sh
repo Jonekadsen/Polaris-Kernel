@@ -11,7 +11,7 @@ free -h
 df -h .
 cat sources.lock
 stage=获取
-while read -r name repo branch sha; do
+while read -r name repo _branch sha; do
   path=$WORK/$name
   if [[ ! -d $path/.git ]]; then
     git init -q "$path"

@@ -1,0 +1,42 @@
+name: 检测上游
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 1 * *'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: 比较版本
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: python3 scripts/updates.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: 创建本地候选分支与离线 Git 包
+        if: hashFiles('sources.candidate') != ''
+        run: |
+          git switch -c "updates/$GITHUB_RUN_ID"
+          mv sources.candidate sources.lock
+          git -c user.name=ci -c user.email=ci@localhost commit -m "Review upstream revisions" sources.lock
+          git bundle create candidate.bundle HEAD "updates/$GITHUB_RUN_ID"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: hashFiles('candidate.bundle') != ''
+        with:
+          name: candidate
+          path: candidate.bundle
+      - name: 隔离编译候选版本
+        if: hashFiles('candidate.bundle') != ''
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc flex bison libssl-dev device-tree-compiler libelf-dev zstd gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi
+          bash scripts/build.sh
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always() && hashFiles('candidate.bundle') != ''
+        with:
+          name: review
+          path: dist/

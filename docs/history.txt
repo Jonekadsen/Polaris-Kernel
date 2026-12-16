@@ -1,0 +1,215 @@
+d5142fb7db3f3a8a659868b5de2c1da50b17e96b Makefile: Properly handle Snapdragon LLVM options
+073df314b83b1acc5d5bd5db04fe61f58be904b8 Revert "scripts: gcc-wrapper: Use wrapper to check compiler warnings"
+c6d775c70cb84046df15383a16853ee454b17eb1 kernel: Add CC_WERROR config to turn warnings into errors
+64724aa7f3949950b5ea4ac3c6ce797a23f9dbdd diag: Use strlcpy/strlcat properly
+47f49a7f9c6da050a6a07a68a33fdf07b881887d crypto: msm: update QTI crypto drivers for msm-4.14
+b8605b47cbc30aeedda8eb39d120f9a254a3c91c Revert "mmc: sdio: Update the buffer copy to include the last char"
+ed2dd3e0db779a6ea7193faf57c2f9ec7763a6e9 Revert "mmc: sdio: Update the argument for data copy"
+14afb839ab75076d8ea6ee2ff7fe682ac03f9777 Revert "mmc: Fixing few warning messages."
+ce2e975084e80482c9c74a371a4e770b4f8bfbbf input: touchscreen: cyttsp5: Avoid using 'defined' in '#define' directive
+9036a5dec9aa77ac3f89893f3b973e3a7a7d93d6 input: touchscreen: cyttsp5: Use bitwise AND instead of logical AND in cyttsp5_cmcp_test_show
+e2b1180aba50f9d5e60d3baac67828902641806c msm: pcie: Remove useless NULL check in msm_pcie_config_link_pm_rc
+e56463f34473214edf8382dedea9607e515c64e9 soc: qcom: minidump: Fix strlcpy usage
+98199c448347c83d3bc9ac3e6df86e038e765168 thermal: qpnp-temp-alarm: Remove useless NULL check in qpnp_tm_probe
+d730af46210635a6aa4438dbfc6aba1b0f621029 soc: qcom: glink_debugfs: Fix strlcpy usage
+094b643e1c48dc28eb89acd73ef91dccd85c28e7 soc: qcom: msm_bus: Remove unnecessary self assignment in msm_bus_dbg_update_request_write
+ae82f55a18e76d516617379fcb2e707d14647492 input: touchpanel: Fix buffer overflow in synaptics_rmi4_gpio_setup
+91e119bff08e8fdfced274efaedc252f9e110cad clk: msm: clock-cpu-sdm632: Silence -Wlogical-not-parentheses in cpu_clock_init
+a033728bf08f31cc437ba1fd44bb4fc53d8f30ae drivers: media: msm: don't use nested functions
+02e65108464d866c172e249ff1ba488979af5f0b msm: camera: Remove pointless NULL checks in msm_camera_{get,put}_clk_info
+cbd67e16ce171b0325210ea294b5b1a80c52b4b9 msm: camera: Remove pointless NULL checks in {__,}msm_remove_session_cmd_ack_q
+e80bd35d5adbc797a67632cab5f51573ff01ab4d msm: camera: Remove useless NULL checks in msm_flash_i2c_release
+bda69e2c3aa12a6ae94038628b04163babcc056d msm: camera: Remove unnecessary parentheses in msm_cam_sensor_handle_reg_gpio
+095e8c58bc6ffc5be2d5835a0c9cb949e2538e9b soc: qcom: msm-spm: Remove useless NULL check in msm_spm_drv_flush_shadow
+5d92732cfd0aa4ad254165fbcc2a1d73b7554838 power: qpnp-qg: Remove pointless NULL checks for the_battery->profile
+ba58979d65fb1559605879005002e2f0b7e91489 regulator: qpnp-lcdb: Fix boolean check in qpnp_lcdb_init_bst
+567d2ad6abbb3455c5873edcd133d5b5a2188fea msm: ipa_v2: Use proper enum in wwan_add_ul_flt_rule_to_ipa
+b6cd50feb388fc7ec0ec3a3f1f3582b97f649165 soc: qcom: rpm_master_stat: Fix strlcpy usage
+2fe42e957fa7b0dfca21d65e51de237c896acd4e usb: gadget: f_qc_rndis: Remove unneeded static variables
+90c386decfa87eecf4d6d34642f71952758d5a95 msm: vidc_x3: Apply 863bd77bde408d54f66a7238fcb4146001428d2e
+9058e1c337cfdf238338da0048e0170af1bb572f tty: msm_smd_tty: Remove useless NULL checks
+e0d2df7f86c3b3494dfb2d262712c8e9961af12b msm: mdss: Remove pointless NULL check in pp_ad_calc_bl
+c18ff6350da1bf93d0b44911710483b025d618a2 msm: mdss: Remove unnecessary parentheses in is_valid_calib_dspp_addr
+a6e8c13bdb47d99040e2c698582888bbcb7ffd32 UPSTREAM: net: lan78xx: Avoid unnecessary self assignment
+fa2d2411fd9f33d2ef377aa2f47097984e3889b4 power: qpnp-fg-gen3: Silence an instance of -Wsizeof-array-div in clear_cycle_counter
+dcc2bceea15ada690a51986ef56afcc2a17c054d dtc: Change YYLTYPE yylloc to extern YYLTYPE yylloc
+e90212901bc08a08e1447dcffa8567de130c154a kbuild: Send various piping stderr stream output to /dev/null
+eb4cf398291ca31171279c827edb6bac7c6c7032  clang-16 Makefile: segment with RWX permissions
+aadee6a3ba3f9be006cd7c2ccbbb1251feca8b0d kbuild: initialize CLANG_FLAGS correctly in the top Makefile
+c260089a2fb1e9d723a98b724a61894152d71148 ARM: dts: sdm845: Disable verify for system/vendor
+7a372db55669480907995bb05d239ddf2802c702 techpack: Import audio-kernel drivers
+be408f22282745214956be5daa4ddea88a629446 techpack: audio: Make built-in
+37705f599c04a2aa9fc0c28a77e080d8c3168111 techpack: Hardcode modules list
+9e1c03d80fc9dcca78831177943f5245fd078a7e drivers:staging: Import qcacld-3.0 drivers
+2eb75a52eff43bf674a7670421b04d89968f310e deconfig: Make all modules built-in
+5ef799e0648919c52a5755fc2400e9b4a3c57e58 deconfig: Enable qcacld-3.0 driver
+e410ddfb086fd7d559d561bcd941ed0b3d26be5d touchscreen: nt36xxx: Null terminate attribute group
+50d3a189e36b02d3c3c8cd59ed4a952b180ee521 qcacld-3.0: Discard wlan_boot sysfs code on !CONFIG_MODULES
+93ac73f14ca1be1c049de626153c802a3e1e8315 qcacld-3.0: Defer hdd initialization and rely on userspace writing to /dev/wlan
+0042d0342a256d2b4c90b8d7caa82ba5f32b3a46 leds-qpnp-haptics: allow user adjustment
+9302d05dfed64cdda79bc65e060d63a8266a90b1 Revert "Android.bp: Initial header export bp for Android (qseecom only)"
+1a0a2cfe60131321fe73ffe0d04fe383006a3b5c ARM64: dts: Rewrite notification LED configuration
+0af3b5a77660bf414b16bb95ca1e8d8e28e4d853 sdcardfs: Fix a case where sdcardfs may fail to create a file
+d4a4ebc7603219de8d67b2f017693ed54960d54b techpack: assume MIUI_CUST_GLOBAL
+a0f15eefc720c93231b2a4d13906798b39c7d28e  qcacld-3.0: Disable void-pointer-to-enum-cast warning
+1dc23fbc15fc0f95ef2aa3f6e448028cc1a4147d techpack: audio: tas2557: remove the obsoleted ioctl function
+90eaab14bce6cbb5ed2f50aa52b993d1d80945c2  crypto: msm: qce50: Fix bool-operation
+5d75c3ff54d264d0238fad1221750b0c7f77b866 移除xt_qtaguid
+b5ca10bbbff8d85e1cc4807a03305df63bebe85b ANDROID: netfilter: add xt_qtaguid matching module
+2a3c014dee5498fa75495d7188f1252126cec145 ANDROID: netfilter: qtaguid: initialize a local var to keep compiler happy.
+1c8121e4d6cc60256fecc10ed44d63900fa9f006 ANDROID: netfilter: xt_qtaguid: fix ipv6 protocol lookup
+0dd04ddbc0a6b1fef9907eb49a38b2cb70d79e1b ANDROID: netfilter: xt_qtaguid: start tracking iface rx/tx at low level
+0b7c198bee50e6467ad9d9e95a31f42dc2b7dfda ANDROID: netfilter: xt_qtaguid: report only uid tags to non-privileged processes
+0d3e83717d74a890284e5d33fa1a2f597f444588 ANDROID: netfilter: xt_qtaguid: fix error exit that would keep a spinlock.
+3638eeccaa527de599a7799939e8e87cfeabd4b2 ANDROID: netfilter: qtaguid: Don't BUG_ON if create_if_tag_stat fails
+d1b2de78d65070d499dcf7c2c68144c87838e6e1 ANDROID: netfilter: xt_qtaguid: remove AID_* dependency for access control
+195e122dd16375d3ae74f3515efdc03d74becc89 ANDROID: netfilter: xt_qtaguid: extend iface stat to report protocols
+81c044583640202db8cb5db423a56eee448698a9 ANDROID: netfilter: xt_qtaguid: Allow tracking loopback
+828b5df71830ddbbc81e2873879f11f260a6ab61 ANDROID: netfilter: qtaguid: rate limit some of the printks
+72ce905a3e7ebc1160b7d55b7340d21e4e1f5e25 ANDROID: netfilter: xt_qtaguid: 3.10 fixes
+5da082f8f2a186949d0e385b29d0d3d9b9b2baba ANDROID: netfilter: xt_qtaguid: fix bad tcp_time_wait sock handling
+b4aadd76c2de3f0aae5e165df0446d5b89d1f4d1 ANDROID: netfilter: xt_qtaguid: fix memory leak in seq_file handlers
+73726d84f776ba0dec2bc8214018809f5edf8cf1 ANDROID: netfilter: xt_qtaguid: 64-bit warning fixes
+83eeb907e178f3f5ad372cb56815e3c9ae891e76 ANDROID: xt_qtaguid: Fix boot panic
+c34c77ce681517c6fb74a4e39e7d19a5aa85d421 ANDROID: netfilter: fix seq_printf type mismatch warning
+281ed82a55b6ba6b31b10d2e13df9c21f18aa722 ANDROID: netfilter: Build fixups - kuid/kguid changes & xt_socket_get/put_sk
+d5b990686b8cf252ad5a75b6d9db0eac45e7723d ANDROID: xt_qtaguid: fix broken uid/gid range check
+13648b97dfe2acf9f536895d0cc32918da97d66e ANDROID: xt_qtaguid: Use sk_callback_lock read locks before reading sk->sk_socket
+7cc60af69486e4c0289628b9de903d409dae7cd3 ANDROID: xt_qtaguid: use sock_gen_put() instead of xt_socket_put_sk()
+8a2bbdcaa6ee801ef4fb9f1056d754fcc36c5acd ANDROID: netfilter: xt_qtaguid: xt_socket: build fixes
+ed9892f73ffd4f315fc538e1325e1f814ae19f27 ANDROID: netfilter: xt_qtaguid/socket: build fixes for 4.4
+708958a71779a3045b0f0bc1679a22fa3b41f27e ANDROID: xt_qtaguid: fix a race condition in if_tag_stat_update
+7433c9f4cb999f01b003653f51bb4c51f82761d3 ANDROID: netfilter: xt_qtaguid: seq_printf fixes
+9ba8ca55f8544d186520ba17c6c0a9f9b36d1901 ANDROID: xt_qtaguid: Fix panic caused by synack processing
+934d921daa373d2c71b6cc59aaf02bc68e8d7308 ANDROID: xt_qtaguid: Fix panic caused by processing non-full socket.
+4d27dc48e50785188a637abe8a13444310c7ab90 ANDROID: Don't show empty tag stats for unprivileged uids
+51da5c9fa61cce4aeb6fd2d1ba8e03960f2729bf ANDROID: fix the deadlock in xt_qtaguid when enable DDEBUG
+9cf67a18caf3a987eef48fe565697464f56da22c ANDROID: xt_qtaguid: don't check if embedded arrays are NULL
+2cbb898af3f48153696213f497a8ee6ed06e0fcf ANDROID: Add untag hacks to inet_release function
+963ac24e0b0e08ffbd0c6013831a04de475ca219 ANDROID: xt_qtaguid: handle properly request sockets
+e876089e54a2152fd3355b2c5825e2a46dec3b99 ANDROID: Use sk_uid to replace uid get from socket file
+f6c3623af9ec8993aabf953a62f235ae85cb7923 Revert "ANDROID: Use sk_uid to replace uid get from socket file"
+b6fde91cd7fbf8ada7dcdf4a11beecc67a3e4393 ANDROID: nf: xt_qtaguid: fix handling for cases where tunnels are used.
+eba3dc1f7378a0481f64f23c44916d2e597e923b ANDROID: Use sk_uid to replace uid get from socket file
+6644417238d53db303c3c500a51dd1a6e9a76fae ANDROID: qtaguid: Fix the UAF probelm with tag_ref_tree
+3bd135868ca43a4da838d7796b7e83435a84984e ANDROID: xt_qtaguid: Remove unnecessary null checks to device's name
+ffe897254c265c452d98aef01acd5ed290ba74fa Makefile: Regard the warning as an error
+549179140a060fb693999d9813855411a5e76c74 clang: Fix a warning
+b02d0209021b82c35d51d0727edb3afb4fb18d56  techpack: audio: bump snprintf buffer size argument is too large
+d92c90adf47a689f9c86be78cee02fd6d510723e techpack: audio: Fix non-literal-null-conversion warning
+9cfe055117e5dba9f21cd533f41acd0aa01231ad drivers: gps: fix type redefinition build error
+fc9e3275b27f72fb231543156a44e50a08f606f4 leds: lm3644: Fix -Wpointer-bool-conversion warnings
+ecbb93deecaecdd96114b7b4de5b7461c7beaa18 drivers: touchscreen: cyttsp5: Fix a warning
+4c705a7bdabe021ffad211e7a574fa3bbc893fdb  input: touchscreen: st: Don't redefine u8, u16, and u32
+182141e377421a39e50d5ff923b295402bcaea11  media: dvb-core: Fix invalid casting from a void to an enumerator.
+cf689e474f1f7e24ee99927a984c10fcb7c7c69c  input: touchscreen: fts_521: Don't redefine u8, u16, and u32
+e0f013e6d80f210cdc966ee6618baba1527b1a86 vers: touchscreen: nvt: Fix size argument too large
+d37a701f58da81adacc30efa3fe1e472e5547db8 clang: Fix a warning
+1f7de440db52ddfca815a0671cbdc40bce49c5fa clang: Fix a warning
+9dffd6aaa4409e0382252575cd7afd93a5c0340e clang: Fix a warning
+223e013b5bb35d99483e208b9762bd131eabbb67 clang: Fix a warning
+b7aee4eaa72f13372329630385779374b3e21c3f drivers: net: Fix void pointer to enum cast
+bf484e8fe260b7ce7470528808006a8239ae4721 drivers: clang: Fix a warning
+6b1c9049ddf254e604619b242744023af2384cd1  drivers: camera: 3dsl_eeprom: Fix enum-conversion
+e87b383efc0b31d20090d6c29a4ae2246708f9d9 camera:cam_ife_hw_mgr: fix enum conversion
+8000bd01ff602e8f1b21b7911831f7085b25a523  power: idtp9220: Fix -Wpointer-bool-conversion warning
+9981f16cf3aae0d9e692c9b069a842a8dd26f270  drivers: ipa3: ipa_debugfs: Fix void pointer to enum cast
+d4ddab42f6fd48f70819e2ae7d13d03097709316  cam_smmu_api.c: Fix compile warnings
+bab9861ec994d76825beee8fc7bd849e4617c6ac camera:cam_ife_hw_mgr: fix enum conversion
+620c95984f2bf151fba697879aedb2ac5d569275 camera:cam_flash_core: fix -Wenum-conversion warning
+4b4fcf9c950cc4b87a3239058b48eedbb7e5c618  Fix some compiler warnings
+321f85bf843f1e77ee7e76159afcbc2fb6746a54 Fix implicit conversion error
+1d6b2abd760320d85cf58b82684e5312ce32d3d7 drivers: usb: fix warning
+d209ee5b013d02b01bb67be5e0b744c8dd1f69e7 Add Drivedroid Support
+ad8b3577b30c583cb1247f3ba4a13ca741b251a4 Add USB HID Support for 4.9 Kernels
+2c06dea0c68d981cbbdd879bbcfa90991333b5ba cpufreq: blu_schedutil: Introduce initial bringup
+8bdaf01a79be02aa7b4694a0756fbb1615299543 cpufreq: blu_schedutil: make iowait boost optional
+6ade221be3c5e648ff7cbff06633e72dc276aeb8 cpufreq: blu_schedutil: add a couple fixes
+15ba49438dd9200134f81e04744ae072831a9ae1 cpufreq: blu_schedutil: add some bits from Pixel 3
+9f6f6bd946427be3be786bdb5cbfafcac4c41a8b cpufreq: blu_schedutil: fix iowait_boost_enable on gov change
+27c587166ff8fb54440d511987ce7dcc99854a19 cpufreq: blu_schedutil: merge latest CAF kernel/msm-4.14 for sm8150
+519439b549910311c39f1e6b2eada1b7bb381de9 cpufreq: blu_schedutil: merge latest CAF kernel/msm-4.9
+a3de6048afca54c550a86a5c99791837704431cc cpufreq: blu_schedutil: Remove unused variable 'cpu'
+687398fbae9e8d831df979a597cb790fd8e7b39e defconfig: Enable blu_schedutil governor
+5316cfd28b5163b6996ca46e4678a1368080a663 sdm845: overclock gpu to 810
+ce978f0bd6ce0850e784944a5f7871ed22e54a61 Revert "defconfig: Enable blu_schedutil governor"
+0dc933ac6f4c27870823fbfd2bec544d1e1969fe Revert "cpufreq: blu_schedutil: Remove unused variable 'cpu'"
+653e1bac4a7fde3ef369e0183ec7a97271868b17 Revert "cpufreq: blu_schedutil: merge latest CAF kernel/msm-4.9"
+eb448edcff4a5c501d1016f889927feb8fdd9fcb Revert "cpufreq: blu_schedutil: merge latest CAF kernel/msm-4.14 for sm8150"
+460677f4c45a92b6fbcfafce67d5b302c214e629 Revert "cpufreq: blu_schedutil: fix iowait_boost_enable on gov change"
+be7525ad1a3d09f0ef3cc3ac3d2f839a22b4d723 Revert "cpufreq: blu_schedutil: add some bits from Pixel 3"
+bd7597a18ab6bbe897af5bf563be396417041c4d Revert "cpufreq: blu_schedutil: add a couple fixes"
+53246d93b3b200268e46f2ec0162273d4d5b8cf8 Revert "cpufreq: blu_schedutil: make iowait boost optional"
+86dfb4cb07fe275cd4399d9dde9a45bd83b5c573 Revert "cpufreq: blu_schedutil: Introduce initial bringup"
+01bf95ffef8c04c8c8a4ba14d16be13f182fee9d Add aircrack-ng  rtl88XXAU  5.6.4.5
+60f6098521053aa4393a1da26af575da4a9f30ec drivers: Enable O3 optimized compilation for 88xxau
+9cc5789d23bd8f920a25a6bd562f733ef7d815e8 defconfig:dipper: ADD kali-dipper_defconfig
+bd7184c6f94056889a0bc3669256b2a4a88da56d  defconfig: Enable Kali Nethunter Tweaks
+4d204c983aba0f3c933cd4f25bbd314441bf0f09 drivers: 88XXAU: fix warning
+fcc888ede2264ebd2bfafea85bd6063e4b2893e5 drivers: ath: fix warning
+a3d0540ff58d4f86b42dd3e309c72fef9c1f1f62 secrity: fix warning
+966434d01f948da51968e74849bcc584b390b9b7 lib: update LZ4 compressor module
+d62a3b7f25d911c6e070c39840c1028c09b5966c lib/lz4: remove back-compat wrappers
+27c2e2f8a43ab43cd637610bbcaf736af423af7d lib/lz4: make arrays static const, reduces object code size
+33567ec82ffe23bb74642bc8e5d5f79604bc7488 lib/lz4: update LZ4 decompressor module
+759e2c904d9ce72fb35c67463992f9b5d59215d7 lz4: do not export static symbol
+70c101ba53a4b4b737ab7f69b01a3928f5db55ab lz4: fix kernel decompression speed
+ca7b11dccf2766dca65ac0a5639de639684b5d3a lib/lz4: explicitly support in-place decompression
+7b90afdc8308826b797aed489510558fbb331fa1 BACKPORT: lib: zstd: clean up Makefile for simpler composite object handling
+578bdcf0d87a63af077c74f7b6f17645f9fbbc6e BACKPORT: scripts: teach extract-vmlinux about LZ4 and ZSTD
+3abd40602c1b2b68be79c2ee05b2b767b359cd4c BACKPORT: lib: zstd: Mark expected switch fall-throughs
+ced59f0facf08dbff866cc08dc6e22cd05365dec BACKPORT: lib/zstd/mem.h: replace __inline by inline
+58e8d4ca59b0b0ae72f2269d7236605739444031 BACKPORT: lib: Prepare zstd for preboot environment, improve performance
+da9c4a9c0c0dd8ccadf5a68478257d3723b82172 BACKPORT: usr: Add support for zstd compressed initramfs
+1f5ade97f4d0532c89ca48e31172657b8febea32 BACKPORT: lib: Add zstd support to decompress
+740866eedf91ce664abc0185d1e930b906026b79 BACKPORT: init: Add support for zstd compressed kernel
+8a2f4de37b4bb3b5cca34519aee76b35eac54f8f BACKPORT: lib: decompress_unzstd: Limit output size
+6a9db6d9ceca34800176006dadeb86be9e2cd6d6 BACKPORT: lib/zstd: convert constants to defines
+b4621a396ca2c1e304834d0e9fca401a0e864e37 BACKPORT: initramfs: Remove redundant dependency of RD_ZSTD on BLK_DEV_INITRD
+e3b2de7fe20ac17ceccde247afb62433da660916 BACKPORT: lib/decompressors: fix spelling mistakes
+5fccd9c4d5b1d7ef69ffac7dde33c1d575f4375c BACKPORT: lib: zstd: Add kernel-specific API
+8f0ad546c7756dce20813a14ef330957ca657027 BACKPORT: lib: zstd: Add decompress_sources.h for decompress_unzstd
+cda890770fc3376fe93564ce78bfd9750fde4597 BACKPORT: lib: zstd: Upgrade to latest upstream zstd version 1.4.10
+58deeaa2e6da0f96228b1d8df31b35888740b41f BACKPORT: lib: zstd: Add cast to silence clang's -Wbitwise-instead-of-logical
+34e41c097c0793cb702469d84f4a71cb54a353c5 BACKPORT: MAINTAINERS: Add maintainer entry for zstd
+30aeb8b6957dfb0aff44e6aef38f1e2e17ce885d BACKPORT: lib: zstd: Don't add -O3 to cflags
+c4e89101d9b6153f3a14147dbd0f7b5396bbea8c BACKPORT: lib: zstd: Don't inline functions in zstd_opt.c
+20c8b522725dd3dd6cca0b6100394ee0055bad8b BACKPORT: lib: zstd: Fix unused variable warning
+5f7c030b567e4eaf8abf7cf4d16817ca71ae40b7 lib: zstd: Fix attribute declaration
+df7b4b76c51f9253be25a5432bf4d5ac7cc581ba lib: zstd: include a missing header
+df7711f867ad4d047d2a00b6a3b25cb4f831ebbc lib: decompress_unzstd: define UINTPTR_MAX
+840a5fc93086f5d6b23d461ef597f8ffc649f15b lib: zstd: rework Makefile
+30a2620935ea188f470383dc91b493c8f3b78ec1 BACKPORT: zram: break the strict dependency from lzo
+990988fbd74224cbbf3efe2b04b0423e16b6f71b lib: zstd: Upgrade to latest upstream zstd version 1.5.2
+00c09978539fc116c883fd5091518d661c766769 lib: zstd: Fix a warning in zstd_reset_cstream()
+90934bce153ece94412d465f74611b5c42ab4b28 lib: zstd: Revise the warning fix at zstd_reset_cstream()
+fef93e4aeda2a79ab2a0d79caf3364df07de8b34 zstd: Merge optimizations from Samsung
+98022a28cb7e76703007470d39e7d4777e3afb9c drivers: char: Update srandom to 1.40
+9400c51e69f4026d097c027ad2fa0f8b939fc8c0 ubifs: Default to zstd compression
+e9cef5c6093673fe3113eda7751442c4d978dfc5 BACKPORT: lib: Add zstd support to decompress
+8a8f67be2530d56bb1172b7b5f7702edc5b3e554 BACKPORT: lib: zstd: Don't inline functions in zstd_opt.c
+f6957258537d0b66fd4802c4e0d86c6405b19245 BACKPORT: lib: zstd: clean up double word in comment.
+460658ac41b758f5de2dbdf4014f84b8b3ac4aa8 defconfig: kali-dipper: Enable ZSTD
+e5877b0791d8ed60a3363726b02cddbf99ab699a defconfig: Enable ZSTD
+b20dcd9c9c9fc824a19f5c745c8e5176f337c90e Add kernelsu support
+a3ba3cd773a321770aa737fe644f16894612d3ca defconfig: Enable kernelsu
+97537e4a5b9e655d25dc44cfa0d37fc175e67050 KernelSU: Enabled Builtin SafeMode
+16ba83516bd4c08b53749ed5373e40333d3ae087 KerneSU: allow init exec ksud under nosuid
+008bc903d6d0c7103285018693a5eb8f14ed0b01 clang: fix warning
+c607b0d4c8de0daddf28d5150ce4dd9e0de75030 Revert "dtc: add integer overflow checks in fdt header"
+4e7c7bb35dba09f3561dc8c5a48c0da5eec2218e Revert "scripts: Makefile: add support to use external DTC"
+f1cfbdcd1c2f9bbcb193ab1de428d16a277d5f60 scripts/dtc: Update to upstream version 0931cea3ba20
+51209fd7667fb69877f809da5df5550f5671a728 scripts/dtc: automate getting dtc version and log in update script
+efbda474c42138e39d1bf0c761789b5ca24ca0f1 scripts/dtc: Update to upstream version v1.4.4-8-g756ffc4f52f6
+63431fa20f0f96d41a859cdb51193634afb08e89 dtc: update warning settings for new bus and node/property name checks
+be63656401f0c8160529f5bdcffa18f72f4929d9 dtc: check.c fix compile error
+4baa3c88b19aa26ab18bf0e29da270f8e8e713d2 scripts/dtc: dtx_diff - Show real file names in diff header
+f006a8d287039cee8483688f8efb9c7b54091d36 scripts/dtc: dtx_diff - update include dts paths to match build
+dc248b038aaa045fe2c5afb4ffbbceb76b32f6ab scripts/dtc: fix '%zx' warning
+5219d8c5a09434852dd8f9da5af6feba74f9ca8d scripts/dtc: dtx_diff - 2nd update of include dts paths to match build
+438356dfe132ee2fdc70bf9dd444514016729eae scripts/dtc: add fdt_overlay.c and fdt_addresses.c to sync script
+f0e6d77b2be600bfb681716a400eae123cbc2f08 scripts/dtc: Update to upstream version v1.4.5-3-gb1a60033c110
+8e03ef850a9545c4d56b6593b1b45f34e07e12a5 scripts/dtc: Update to upstream version v1.4.5-6-gc1e55a5513e9
+b51ef44be5d0c9a05a01da7da1abe29e3207af03 scripts/dtc: Update to upstream version v1.4.6-9-gaadd0b65c987
+881238fd8ea9155a9c7684e4d63d247b9e227c37 clang: fix warning  Enable 88XXAU
+15c050e0f77353ea4075db01aaebc82cd1d6de47 touchscreen: ft5x46: Fix va_start undefined behavior
