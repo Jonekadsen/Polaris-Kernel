@@ -26,5 +26,7 @@ cmp "$root/configs/nova-337.config" out/.config
 for key in KSU_TAMPER_SYSCALL_TABLE SECURITY_SELINUX ARCH_SDM845 ARM64 KSU BUILD_ARM64_APPENDED_DTB_IMAGE; do grep -qx "CONFIG_$key=y" out/.config; done
 # Nova includes SELinux generated headers even in parallel builds.
 make "${args[@]}" "${opts[@]}" security/selinux/
+make "${args[@]}" "${opts[@]}" kernel/configs.o
+gzip -dc out/kernel/config_data.gz | cmp - out/.config
 echo "开始完整编译"
 make "${args[@]}" "${opts[@]}" V="${VERBOSE:-0}"
