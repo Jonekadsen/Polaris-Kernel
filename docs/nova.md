@@ -1,3 +1,5 @@
+> 本页记录历史版本。当前分支请看 [4.9.337 升级报告和模块兼容性风险](upgrade-337.md)。
+
 # polaris · SukiSU Nova 内建版验证报告
 
 [下载实验版 AnyKernel3 ZIP](https://github.com/Jonekadsen/Polaris-Kernel/releases/download/polaris-nova-49963256068/polaris-4.9.186-Nova-builtin-5a3ec414-20261217-experimental.zip) · [构建记录](https://github.com/Jonekadsen/Polaris-Kernel/actions/runs/49963256068) · [复验与预发布](https://github.com/Jonekadsen/Polaris-Kernel/actions/runs/49970700716) · [回滚清单](device.md)

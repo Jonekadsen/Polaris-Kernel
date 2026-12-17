@@ -4,7 +4,7 @@ import json, re, struct, sys, zlib
 
 BASE = 0xffffff8008080000
 
-def exports(file):
+def exports(file, system_map=None):
     raw = zlib.decompress(Path(file).read_bytes(),31)
     # R_AARCH64_RELATIVE relocations contain the absolute addends for
     # kernel_symbol.name and the CRC slots in this vendor linker layout.
@@ -15,18 +15,33 @@ def exports(file):
         slot,_,value = struct.unpack_from('<QQQ',raw,m.start()-8)
         if BASE <= slot < BASE+len(raw):
             pointers[slot]=value
-    def crc(slot):
-        return pointers.get(slot,2**32)<2**32
-    blocks=[]
-    for start in pointers:
-        if not crc(start) or crc(start-8):
-            continue
-        n=1
-        while crc(start+n*8):
-            n+=1
-        if n>1000:
-            blocks.append((start,n))
-    [(start,n)]=blocks
+    if system_map:
+        # ARM64 assembly exports may have a literal zero instead of a
+        # relocation. Use the paired build map to locate both arrays.
+        mapping = {name:int(addr,16) for addr,_,name in
+                   (line.split()[:3] for line in Path(system_map).read_text().splitlines()
+                    if len(line.split())>=3)}
+        start = mapping['__start___kcrctab']
+        length = mapping['__stop___kcrctab_gpl'] - start
+        if length<=0 or length%8 or start-mapping['__start___ksymtab']!=2*length:
+            raise ValueError('导出表边界异常')
+        n = length//8
+        for slot in range(start,start+length,8):
+            if slot not in pointers:
+                pointers[slot] = struct.unpack_from('<Q',raw,slot-BASE)[0]
+    else:
+        def crc(slot):
+            return pointers.get(slot,2**32)<2**32
+        blocks=[]
+        for start in pointers:
+            if not crc(start) or crc(start-8):
+                continue
+            n=1
+            while crc(start+n*8):
+                n+=1
+            if n>1000:
+                blocks.append((start,n))
+        [(start,n)]=blocks
     symbols={}
     for k in range(n):
         offset=pointers[start-16*n+16*k+8]-BASE
@@ -37,7 +52,7 @@ def exports(file):
     return symbols
 
 old=exports(sys.argv[1])
-new=exports(sys.argv[2])
+new=exports(sys.argv[2],sys.argv[4] if len(sys.argv)>4 else None)
 known={name:int(value,16) for value,name,obj,*_ in
        (line.split() for line in Path(sys.argv[3]).read_text().splitlines()) if obj=='vmlinux'}
 if known!=new:
