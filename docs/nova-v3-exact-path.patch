@@ -1,0 +1,11 @@
+--- a/manager/app/src/main/java/com/sukisu/nova/ui/kernelFlash/state/KernelFlashState.kt
++++ b/manager/app/src/main/java/com/sukisu/nova/ui/kernelFlash/state/KernelFlashState.kt
+@@ -300,7 +300,7 @@
+     }
+ 
+     private fun getBinary() {
+-        requireCommand(false, "unzip ${shellQuote(filePath)} '*/update-binary' -d ${shellQuote(sessionDir.absolutePath)}")
++        requireCommand(false, "unzip ${shellQuote(filePath)} 'META-INF/com/google/android/update-binary' -d ${shellQuote(sessionDir.absolutePath)}")
+         if (!File(binaryPath).exists()) {
+             throw IOException("Failed to extract update-binary")
+         }
