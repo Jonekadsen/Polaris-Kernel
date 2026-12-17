@@ -1,0 +1,12 @@
+diff --git a/arch/arm64/crypto/Makefile b/arch/arm64/crypto/Makefile
+index 4c1c9e74f..74d0f05d9 100644
+--- a/arch/arm64/crypto/Makefile
++++ b/arch/arm64/crypto/Makefile
+@@ -38,6 +38,7 @@ AFLAGS_aes-neon.o	:= -DINTERLEAVE=4
+ CFLAGS_aes-glue-ce.o	:= -DUSE_V8_CRYPTO_EXTENSIONS
+ 
+ obj-$(CONFIG_CRYPTO_CRC32_ARM64) += crc32-arm64.o
++CFLAGS_crc32-arm64.o := -mcpu=generic+crc
+ 
+ $(obj)/aes-glue-%.o: $(src)/aes-glue.c FORCE
+ 	$(call if_changed_rule,cc_o_c)
