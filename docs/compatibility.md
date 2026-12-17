@@ -1,3 +1,5 @@
+> 历史基线记录。收到原始 Boot 后的比对、Nova 适配及发布状态见 [Nova 验证报告](nova.md)。
+
 # 后续路线与验证边界
 
 ## SukiSU Nova
