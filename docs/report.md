@@ -19,7 +19,7 @@
 * 本地以相同提交的源码归档试编译，链接磁盘不足后转移驱动中间文件继续成功。归档无 Git 后缀，本地重排后镜像 41,243,493 字节，比参考小 6,243 字节，SHA256 为 d126258ea9328adba7eb8752e0abf7c13260dc89b4c684c4a5f8b2de2a2c6eca。该数字仅代表本地实验。ZIP 结构保留历史模板，设备断言缩至 polaris。原包、新包都没有自动部署模块。
 * scripts/abi.py 针对该 ARM64 链接布局，从相对重定位项解析内核导出符号与 CRC，先用本地 Module.symvers 交叉验证，再比较原包和本地镜像。[结果](local-abi.json) 共 11,751 项，无增删或 CRC 变化。CI 与本地 Module.symvers 文件哈希也一致。CI 另打包 lcd.ko 和 br_netfilter.ko。仍需检查实机模块 vermagic、符号命名空间、加载日志与功能，导出 CRC 一致不保证运行 ABI 兼容。
 * actionlint、ShellCheck、历史 ZIP 和内嵌配置检查通过。tests/check.py 构造的 Boot v0 成功提取测试 ramdisk，容量少 1 字节时正确拒绝。没有用户的真实 Boot、ramdisk、运行配置或 vendor 模块。无法证明实机与已找到的 ZIP 相同。
-* 唯一通过完整编译的组合为默认 Release 基线和历史 KSU 候选。未实测 Debug、可选预发布、候选更新分支的完整工作流或真机。更新查询脚本已本地运行。Nova 隔离试编译失败，4.9.187 首批试套有 7 个文件冲突，详见 [兼容性记录](compatibility.md)。不提供其他组合。
+* 唯一通过完整编译的组合为默认 Release 基线和历史 KSU 候选。未实测 Debug、可选预发布、候选更新分支的完整工作流或真机。更新查询脚本已在本地及 [GitHub Actions](https://github.com/Jonekadsen/Polaris-Kernel/actions/runs/49937951781) 通过。此次没有符合自动候选条件的变化，候选分支和试编译按条件跳过。Nova 隔离试编译失败，4.9.187 首批试套有 7 个文件冲突，详见 [兼容性记录](compatibility.md)。不提供其他组合。
 
 ## 文件与维护边界
 
