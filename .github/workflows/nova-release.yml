@@ -1,0 +1,40 @@
+name: Nova 4.9.186 实验预发布
+on:
+  push:
+    branches: [release/nova-49963256068]
+    paths: [.github/workflows/nova-release.yml]
+permissions: {}
+jobs:
+  publish:
+    if: github.event.repository.private
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49963256068
+          name: polaris-4.9.186-nova-49963256068-1
+          path: package
+      - name: 核验历史任务并发布已编译的安装包
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: 73715ae98dcc7938f20e617d7a1099ac4fd453ed
+          ZIP: polaris-4.9.186-Nova-builtin-5a3ec414-20261217-experimental.zip
+        shell: bash
+        run: |
+          cd package
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/49963256068" --jq '.head_sha+"-"+.conclusion')" = "$SHA-success"
+          echo "1175a70965430a799a7c88773183dec0ab69aaea663fb97100cb2bed7bc8e805  $ZIP" | sha256sum -c -
+          echo 'e0430b3a34a83be770fc1f1162dde0a67a4083a259475bb07509d4e17a143a54  Image.gz-dtb' | sha256sum -c -
+          sha256sum -c SHA256SUMS
+          unzip -t "$ZIP"
+          unzip -p "$ZIP" Image.gz-dtb | cmp - Image.gz-dtb
+          test "$(unzip -p "$ZIP" anykernel.sh | grep '^device.name')" = "device.name1=polaris"
+          tar czf ../nova-build-evidence.tar.gz .config build.log *.txt *.lock System.map Module.symvers config.diff image.json toolchain.log
+          gh release create polaris-nova-49963256068 --repo "$GITHUB_REPOSITORY" --target "$SHA" --prerelease \
+            --title 'MIX 2S · Linux 4.9.186 · SukiSU Nova builtin-new · 实验版' \
+            --notes '仅限 polaris。通过 GitHub Actions 49963256068 编译与静态校验，未真机验证。安装包为 experimental.zip，禁止刷入其他附件。请先备份原 Boot 并核实恢复渠道。内核与 Nova 的完整源码提交见 sources.lock，适配补丁见 nova/。请使用官方 Nova v3.0.0 ARM64 管理器。' \
+            "$ZIP" Image.gz-dtb SHA256SUMS modules.tar.gz manifest.json ../nova-build-evidence.tar.gz
