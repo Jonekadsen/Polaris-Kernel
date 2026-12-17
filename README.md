@@ -1,5 +1,7 @@
 # 小米 MIX 2S 内核复现工程
 
+[下载通过编译的实验包](https://github.com/Jonekadsen/Polaris-Kernel/actions/runs/49933711966/artifacts/17064470404) · [工程报告及校验值](docs/report.md) · [真机检查与回滚](docs/device.md)
+
 仅针对 Snapdragon 845、ARM64、polaris。目标 ROM 沿用初始化说明的 MIUI 12 / Android 10，尚未核对当前手机。**实验基线，未经真机验证。不要直接刷入。**
 
 ## 来源与支持范围

@@ -18,3 +18,7 @@
 升级应独立存放按 stable 顺序编号的补丁及冲突记录。在同一基线上先核对厂商已回移内容，逐批检查构建、DTB、模块 CRC 和 System.map，记录冲突的上游提交、原行为、解决理由和测试。优先核对 Binder、内存管理、相机、WLAN、显示和电源。不能从版本号推断已包含全部前序补丁。未验证前保留原基线。
 
 本地基线完整链接和打包通过后，以 stable 的 v4.9.186 到 v4.9.187 为首批试套。kernel.org 下载请求返回 403，改从 gregkh/linux 比较接口取 228 个文件差异。独立目录 [试套脚本](../patches/stable-4.9.337/check.sh) 使用 git apply --check，不写入基线。[失败日志](../patches/stable-4.9.337/first-check.log) 记录 Makefile、EDAC、msm_serial、USB FunctionFS、ext4 和两个 TCP 文件共 7 处文件冲突，另有权限告警。上下文冲突可能源自已有回移，不能简单跳过。考虑首批即涉及数据和设备通路，且缺少设备恢复与 vendor 对照数据，未继续合并剩余 150 个版本。没有更改 SUBLEVEL。
+
+## Nova 隔离试编译
+
+基线通过后，将 Nova v3.0.0 的 kernel 和 uapi 导出到隔离目录，在原 ARM64 工具链及已生成的 4.9 输出树上以 M=/tmp/nova3/kernel CONFIG_KSU=m modules 探测外部模块编译。首轮误选了宿主汇编器，纠正 PATH 后再测。[最终原始日志](nova-probe.log) 显示 Kbuild 识别为 4.9 Non-GKI，core/init.o 失败，退出码 2。hook/syscall_hook.h 需要 syscall_fn_t，core/init.c 使用 MODULE_IMPORT_NS，旧树无法解析。另有 usr/include 不存在、preinit 未启用的告警。还缺 linux/pgtable.h 与 linux/sched/task_stack.h。外部探测仅用于识别编译障碍，未将 Nova 链接进基线或加载到手机，也未验证内建模式。需要独立移植和真机审计，暂不提供该组合。
