@@ -1,0 +1,48 @@
+make: Entering directory '/tmp/nwork/kernel'
+
+  WARNING: Symbol version dump ./Module.symvers
+           is missing; modules will have no dependencies and modversions.
+
+/tmp/n82/kernel/Kbuild:171: -- KernelSU: ./usr/include not found, preinit disabled
+-- SukiSU version: 35082 [v3.0.0-SukiSU-unknown@unknown]
+-- KernelSU Manager package name: com.sukisu.nova
+-- KernelSU Manager signature size: 0x35c
+-- KernelSU Manager signature hash: 947ae944f3de4ed4c21a7e4f7953ecf351bfa2b36239da37a34111ad29993eef
+-- KernelSU is PR Build: 0
+-- KERNEL_VERSION: 4.9
+-- KERNEL_TYPE: Non-GKI
+-- KPM is disabled
+-- KSU_NEW_DCACHE_FLUSH: 0
+  CC [M]  /tmp/n82/kernel/core/init.o
+  CC [M]  /tmp/n82/kernel/feature/kernel_umount.o
+  CC [M]  /tmp/n82/kernel/feature/module_blacklist.o
+  CC [M]  /tmp/n82/kernel/feature/mount_hide.o
+  CC [M]  /tmp/n82/kernel/feature/sulog.o
+/tmp/n82/kernel/feature/sulog.c:2:10: fatal error: 'linux/compiler_types.h' file not found
+#include <linux/compiler_types.h>
+         ^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /tmp/n82/kernel/core/init.c:25:
+/tmp/n82/kernel/hook/syscall_hook.h:11:8: error: unknown type name 'syscall_fn_t'
+extern syscall_fn_t *ksu_syscall_table;
+       ^
+/tmp/n82/kernel/hook/syscall_hook.h:42:37: error: unknown type name 'syscall_fn_t'
+void ksu_syscall_table_hook(int nr, syscall_fn_t fn, syscall_fn_t *old);
+                                    ^
+/tmp/n82/kernel/hook/syscall_hook.h:42:54: error: unknown type name 'syscall_fn_t'
+void ksu_syscall_table_hook(int nr, syscall_fn_t fn, syscall_fn_t *old);
+                                                     ^
+/tmp/n82/kernel/core/init.c:282:1: error: declaration specifier missing, defaulting to 'int' [-Werror]
+MODULE_IMPORT_NS(VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver);
+^
+int
+/tmp/n82/kernel/core/init.c:282:18: error: a parameter list without types is only allowed in a function definition
+MODULE_IMPORT_NS(VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver);
+                 ^
+5 errors generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: /tmp/n82/kernel/core/init.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+1 error generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: /tmp/n82/kernel/feature/sulog.o] Error 1
+make[1]: *** [/tmp/nwork/kernel/Makefile:1646: _module_/tmp/n82/kernel] Error 2
+make: *** [Makefile:152: sub-make] Error 2
+make: Leaving directory '/tmp/nwork/kernel'

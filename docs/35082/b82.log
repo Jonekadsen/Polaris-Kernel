@@ -1,0 +1,975 @@
+make: Entering directory '/tmp/nwork/kernel'
+  GEN     ./Makefile
+scripts/kconfig/conf  --olddefconfig Kconfig
+#
+# configuration written to .config
+#
+make: Leaving directory '/tmp/nwork/kernel'
+make: Entering directory '/tmp/nwork/kernel'
+  GEN     ./Makefile
+scripts/kconfig/conf  --silentoldconfig Kconfig
+  CHK     include/config/kernel.release
+  GEN     ./Makefile
+  CHK     include/generated/uapi/linux/version.h
+  CHK     include/generated/utsrelease.h
+  Using /tmp/nwork/kernel as source for kernel
+  CHK     scripts/mod/devicetable-offsets.h
+  CHK     include/generated/timeconst.h
+  CHK     include/generated/bounds.h
+  CHK     include/generated/asm-offsets.h
+  CALL    /tmp/nwork/kernel/scripts/checksyscalls.sh
+/tmp/nwork/kernel/drivers/kernelsu/Kbuild:171: -- KernelSU: ./usr/include not found, preinit disabled
+-- SukiSU version: 35082 [v3.0.0-SukiSU-unknown@unknown]
+-- KernelSU Manager package name: com.sukisu.nova
+-- KernelSU Manager signature size: 0x35c
+-- KernelSU Manager signature hash: 947ae944f3de4ed4c21a7e4f7953ecf351bfa2b36239da37a34111ad29993eef
+-- KernelSU is PR Build: 0
+-- KERNEL_VERSION: 4.9
+-- KERNEL_TYPE: Non-GKI
+-- KPM is disabled
+-- KSU_NEW_DCACHE_FLUSH: 0
+  CC      drivers/kernelsu/core/init.o
+  CC      drivers/kernelsu/feature/kernel_umount.o
+  CC      drivers/kernelsu/feature/module_blacklist.o
+  CC      drivers/kernelsu/feature/mount_hide.o
+  CC      drivers/kernelsu/feature/sulog.o
+/tmp/nwork/kernel/drivers/kernelsu/feature/sulog.c:2:10: fatal error: 'linux/compiler_types.h' file not found
+#include <linux/compiler_types.h>
+         ^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /tmp/nwork/kernel/drivers/kernelsu/core/init.c:25:
+/tmp/nwork/kernel/drivers/kernelsu/hook/syscall_hook.h:11:8: error: unknown type name 'syscall_fn_t'
+extern syscall_fn_t *ksu_syscall_table;
+       ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/syscall_hook.h:42:37: error: unknown type name 'syscall_fn_t'
+void ksu_syscall_table_hook(int nr, syscall_fn_t fn, syscall_fn_t *old);
+                                    ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/syscall_hook.h:42:54: error: unknown type name 'syscall_fn_t'
+void ksu_syscall_table_hook(int nr, syscall_fn_t fn, syscall_fn_t *old);
+                                                     ^
+/tmp/nwork/kernel/drivers/kernelsu/core/init.c:282:1: error: declaration specifier missing, defaulting to 'int' [-Werror]
+MODULE_IMPORT_NS(VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver);
+^
+int
+/tmp/nwork/kernel/drivers/kernelsu/core/init.c:282:18: error: a parameter list without types is only allowed in a function definition
+MODULE_IMPORT_NS(VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver);
+                 ^
+5 errors generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/core/init.o] Error 1
+  CC      drivers/kernelsu/feature/sucompat.o
+/tmp/nwork/kernel/drivers/kernelsu/feature/sucompat.c:4:10: fatal error: 'linux/compiler_types.h' file not found
+#include <linux/compiler_types.h>
+         ^~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/feature/sulog.o] Error 1
+  CC      drivers/kernelsu/hook/lsm_hook.o
+  CC      drivers/kernelsu/hook/setuid_hook.o
+1 error generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/feature/sucompat.o] Error 1
+  CC      drivers/kernelsu/hook/syscall_event_bridge.o
+/tmp/nwork/kernel/drivers/kernelsu/hook/lsm_hook.c:297:9: error: incompatible pointer types initializing 'const typeof (((typeof (*(entry)) *)0)->list) *' (aka 'const struct list_head *') with an expression of type 'typeof ((head)->first)' (aka 'struct hlist_node *') [-Werror,-Wincompatible-pointer-types]
+        hlist_for_each_entry (entry, head, list) {
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/nwork/kernel/include/linux/list.h:771:13: note: expanded from macro 'hlist_for_each_entry'
+        for (pos = hlist_entry_safe((head)->first, typeof(*(pos)), member);\
+                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/nwork/kernel/include/linux/list.h:761:15: note: expanded from macro 'hlist_entry_safe'
+           ____ptr ? hlist_entry(____ptr, type, member) : NULL; \
+                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/nwork/kernel/include/linux/list.h:750:40: note: expanded from macro 'hlist_entry'
+#define hlist_entry(ptr, type, member) container_of(ptr,type,member)
+                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/nwork/kernel/include/linux/kernel.h:837:39: note: expanded from macro 'container_of'
+        const typeof( ((type *)0)->member ) *__mptr = (ptr);    \
+                                             ^        ~~~~~
+/tmp/nwork/kernel/drivers/kernelsu/hook/lsm_hook.c:329:17: error: incompatible pointer types initializing 'const typeof (((typeof (*(entry)) *)0)->list) *' (aka 'const struct list_head *') with an expression of type 'typeof ((head)->first)' (aka 'struct hlist_node *') [-Werror,-Wincompatible-pointer-types]
+                hlist_for_each_entry (entry, head, list) {
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/nwork/kernel/include/linux/list.h:771:13: note: expanded from macro 'hlist_for_each_entry'
+        for (pos = hlist_entry_safe((head)->first, typeof(*(pos)), member);\
+                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/nwork/kernel/include/linux/list.h:761:15: note: expanded from macro 'hlist_entry_safe'
+           ____ptr ? hlist_entry(____ptr, type, member) : NULL; \
+                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/nwork/kernel/include/linux/list.h:750:40: note: expanded from macro 'hlist_entry'
+#define hlist_entry(ptr, type, member) container_of(ptr,type,member)
+                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/nwork/kernel/include/linux/kernel.h:837:39: note: expanded from macro 'container_of'
+        const typeof( ((type *)0)->member ) *__mptr = (ptr);    \
+                                             ^        ~~~~~
+/tmp/nwork/kernel/drivers/kernelsu/hook/lsm_hook.c:338:38: error: incompatible pointer types initializing 'const typeof (((struct security_hook_list *)0)->list) *' (aka 'const struct list_head *') with an expression of type 'struct hlist_node *' [-Werror,-Wincompatible-pointer-types]
+                    selected_entry = hlist_entry(head->first, struct security_hook_list, list);
+                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/nwork/kernel/include/linux/list.h:750:40: note: expanded from macro 'hlist_entry'
+#define hlist_entry(ptr, type, member) container_of(ptr,type,member)
+                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/nwork/kernel/include/linux/kernel.h:837:39: note: expanded from macro 'container_of'
+        const typeof( ((type *)0)->member ) *__mptr = (ptr);    \
+                                             ^        ~~~~~
+/tmp/nwork/kernel/drivers/kernelsu/hook/lsm_hook.c:343:37: error: incompatible pointer types assigning to 'struct list_head *' from 'struct hlist_head *' [-Werror,-Wincompatible-pointer-types]
+                    hook->list.head = head;
+                                    ^ ~~~~
+/tmp/nwork/kernel/drivers/kernelsu/hook/lsm_hook.c:345:37: error: no member named 'pprev' in 'struct list_head'; did you mean 'prev'?
+                    hook->list.list.pprev = &head->first;
+                                    ^~~~~
+                                    prev
+/tmp/nwork/kernel/include/linux/types.h:188:27: note: 'prev' declared here
+        struct list_head *next, *prev;
+                                 ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/lsm_hook.c:346:32: error: no member named 'lsm' in 'struct security_hook_list'
+                    hook->list.lsm = "ksu";
+                    ~~~~~~~~~~ ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/lsm_hook.c:414:43: error: no member named 'first' in 'struct list_head'
+        slot = (void **)&hook->list.head->first;
+                         ~~~~~~~~~~~~~~~  ^
+7 errors generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/hook/lsm_hook.o] Error 1
+  CC      drivers/kernelsu/hook/syscall_hook_manager.o
+/tmp/nwork/kernel/drivers/kernelsu/hook/setuid_hook.c:9:10: fatal error: 'linux/sched/signal.h' file not found
+#include <linux/sched/signal.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /tmp/nwork/kernel/drivers/kernelsu/hook/syscall_event_bridge.c:18:
+/tmp/nwork/kernel/drivers/kernelsu/sulog/event.h:4:10: fatal error: 'linux/compiler_types.h' file not found
+#include <linux/compiler_types.h>
+         ^~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/hook/setuid_hook.o] Error 1
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/hook/syscall_event_bridge.o] Error 1
+  CC      drivers/kernelsu/hook/tp_marker.o
+  CC      drivers/kernelsu/hook/arm64/patch_memory.o
+/tmp/nwork/kernel/drivers/kernelsu/hook/syscall_hook_manager.c:11:10: fatal error: 'linux/sched/task_stack.h' file not found
+#include <linux/sched/task_stack.h>
+         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/hook/syscall_hook_manager.o] Error 1
+  CC      drivers/kernelsu/hook/arm64/syscall_hook.o
+/tmp/nwork/kernel/drivers/kernelsu/hook/tp_marker.c:6:10: fatal error: 'linux/sched/signal.h' file not found
+#include <linux/sched/signal.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/hook/tp_marker.o] Error 1
+  CC      drivers/kernelsu/infra/file_wrapper.o
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/patch_memory.c:27:5: error: use of undeclared identifier 'p4d_t'
+    p4d_t *p4d;
+    ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/patch_memory.c:27:12: error: use of undeclared identifier 'p4d'
+    p4d_t *p4d;
+           ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/patch_memory.c:38:11: error: implicit declaration of function 'p4d_offset' [-Werror,-Wimplicit-function-declaration]
+    p4d = p4d_offset(pgd, addr);
+          ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/patch_memory.c:38:11: note: did you mean 'pud_offset'?
+/tmp/nwork/kernel/include/asm-generic/pgtable-nopud.h:38:23: note: 'pud_offset' declared here
+static inline pud_t * pud_offset(pgd_t * pgd, unsigned long address)
+                      ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/patch_memory.c:38:5: error: use of undeclared identifier 'p4d'
+    p4d = p4d_offset(pgd, addr);
+    ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/patch_memory.c:39:9: error: implicit declaration of function 'p4d_none' [-Werror,-Wimplicit-function-declaration]
+    if (p4d_none(*p4d) || p4d_bad(*p4d))
+        ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/patch_memory.c:39:9: note: did you mean 'pgd_none'?
+/tmp/nwork/kernel/include/asm-generic/pgtable-nopud.h:25:19: note: 'pgd_none' declared here
+static inline int pgd_none(pgd_t pgd)           { return 0; }
+                  ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/patch_memory.c:39:27: error: implicit declaration of function 'p4d_bad' [-Werror,-Wimplicit-function-declaration]
+    if (p4d_none(*p4d) || p4d_bad(*p4d))
+                          ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/patch_memory.c:39:27: note: did you mean 'pgd_bad'?
+/tmp/nwork/kernel/include/asm-generic/pgtable-nopud.h:26:19: note: 'pgd_bad' declared here
+static inline int pgd_bad(pgd_t pgd)            { return 0; }
+                  ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/patch_memory.c:39:19: error: use of undeclared identifier 'p4d'
+    if (p4d_none(*p4d) || p4d_bad(*p4d))
+                  ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/patch_memory.c:39:36: error: use of undeclared identifier 'p4d'
+    if (p4d_none(*p4d) || p4d_bad(*p4d))
+                                   ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/patch_memory.c:47:22: error: use of undeclared identifier 'p4d'
+    pud = pud_offset(p4d, addr);
+                     ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/patch_memory.c:72:12: error: implicit declaration of function '__pte_to_phys' [-Werror,-Wimplicit-function-declaration]
+    return __pte_to_phys(*pte) + ((addr & ~PAGE_MASK));
+           ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/patch_memory.c:72:12: note: did you mean 'virt_to_phys'?
+/tmp/nwork/kernel/arch/arm64/include/asm/memory.h:194:27: note: 'virt_to_phys' declared here
+static inline phys_addr_t virt_to_phys(const volatile void *x)
+                          ^
+/tmp/nwork/kernel/arch/arm64/include/asm/memory.h:193:22: note: expanded from macro 'virt_to_phys'
+#define virt_to_phys virt_to_phys
+                     ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/patch_memory.c:139:16: error: implicit declaration of function 'copy_to_kernel_nofault' [-Werror,-Wimplicit-function-declaration]
+    ret = (int)copy_to_kernel_nofault(map, src, len);
+               ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/patch_memory.c:145:13: error: implicit declaration of function '__flush_icache_range' [-Werror,-Wimplicit-function-declaration]
+            ksu_flush_icache((uintptr_t)dst, (uintptr_t)dst + len);
+            ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/patch_memory.c:95:38: note: expanded from macro 'ksu_flush_icache'
+#define ksu_flush_icache(start, end) __flush_icache_range(start, end)
+                                     ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/patch_memory.c:145:13: note: did you mean 'flush_icache_range'?
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/patch_memory.c:95:38: note: expanded from macro 'ksu_flush_icache'
+#define ksu_flush_icache(start, end) __flush_icache_range(start, end)
+                                     ^
+/tmp/nwork/kernel/arch/arm64/include/asm/cacheflush.h:74:13: note: 'flush_icache_range' declared here
+extern void flush_icache_range(unsigned long start, unsigned long end);
+            ^
+12 errors generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/hook/arm64/patch_memory.o] Error 1
+  CC      drivers/kernelsu/infra/event_queue.o
+In file included from /tmp/nwork/kernel/drivers/kernelsu/hook/arm64/syscall_hook.c:3:
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/../syscall_hook.h:11:8: error: unknown type name 'syscall_fn_t'
+extern syscall_fn_t *ksu_syscall_table;
+       ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/../syscall_hook.h:42:37: error: unknown type name 'syscall_fn_t'
+void ksu_syscall_table_hook(int nr, syscall_fn_t fn, syscall_fn_t *old);
+                                    ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/../syscall_hook.h:42:54: error: unknown type name 'syscall_fn_t'
+void ksu_syscall_table_hook(int nr, syscall_fn_t fn, syscall_fn_t *old);
+                                                     ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/syscall_hook.c:13:1: error: unknown type name 'syscall_fn_t'
+syscall_fn_t *ksu_syscall_table = NULL;
+^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/syscall_hook.c:24:5: error: unknown type name 'syscall_fn_t'
+    syscall_fn_t orig;
+    ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/syscall_hook.c:31:40: error: unknown type name 'syscall_fn_t'
+static int patch_syscall_table(int nr, syscall_fn_t fn)
+                                       ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/syscall_hook.c:51:37: error: unknown type name 'syscall_fn_t'
+void ksu_syscall_table_hook(int nr, syscall_fn_t fn, syscall_fn_t *old)
+                                    ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/syscall_hook.c:51:54: error: unknown type name 'syscall_fn_t'
+void ksu_syscall_table_hook(int nr, syscall_fn_t fn, syscall_fn_t *old)
+                                                     ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/syscall_hook.c:62:5: error: use of undeclared identifier 'syscall_fn_t'; did you mean 'sysctl_init'?
+    syscall_fn_t orig = READ_ONCE(ksu_syscall_table[nr]);
+    ^~~~~~~~~~~~
+    sysctl_init
+/tmp/nwork/kernel/include/linux/sysctl.h:200:12: note: 'sysctl_init' declared here
+extern int sysctl_init(void);
+           ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/syscall_hook.c:62:17: error: expected ';' after expression
+    syscall_fn_t orig = READ_ONCE(ksu_syscall_table[nr]);
+                ^
+                ;
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/syscall_hook.c:62:18: error: use of undeclared identifier 'orig'
+    syscall_fn_t orig = READ_ONCE(ksu_syscall_table[nr]);
+                 ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/syscall_hook.c:64:16: error: use of undeclared identifier 'orig'
+        *old = orig;
+               ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/syscall_hook.c:78:49: error: use of undeclared identifier 'orig'
+            hooked_entries[hooked_count].orig = orig;
+                                                ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/syscall_hook.c:206:40: error: expected expression
+    ksu_syscall_table = (syscall_fn_t *)ksu_resolve_symbol_for_functable_hook("sys_call_table");
+                                       ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/syscall_hook.c:206:26: error: use of undeclared identifier 'syscall_fn_t'; did you mean 'sysctl_init'?
+    ksu_syscall_table = (syscall_fn_t *)ksu_resolve_symbol_for_functable_hook("sys_call_table");
+                         ^~~~~~~~~~~~
+                         sysctl_init
+/tmp/nwork/kernel/include/linux/sysctl.h:200:12: note: 'sysctl_init' declared here
+extern int sysctl_init(void);
+           ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/syscall_hook.c:219:48: error: use of undeclared identifier 'syscall_fn_t'; did you mean 'sysctl_init'?
+    ksu_syscall_table_hook(ksu_dispatcher_nr, (syscall_fn_t)ksu_syscall_dispatcher, NULL);
+                                               ^~~~~~~~~~~~
+                                               sysctl_init
+/tmp/nwork/kernel/include/linux/sysctl.h:200:12: note: 'sysctl_init' declared here
+extern int sysctl_init(void);
+           ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/syscall_hook.c:235:9: error: use of undeclared identifier 'syscall_fn_t'; did you mean 'sysctl_init'?
+        syscall_fn_t orig = hooked_entries[i].orig;
+        ^~~~~~~~~~~~
+        sysctl_init
+/tmp/nwork/kernel/include/linux/sysctl.h:200:12: note: 'sysctl_init' declared here
+extern int sysctl_init(void);
+           ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/syscall_hook.c:235:21: error: expected ';' after expression
+        syscall_fn_t orig = hooked_entries[i].orig;
+                    ^
+                    ;
+/tmp/nwork/kernel/drivers/kernelsu/hook/arm64/syscall_hook.c:235:22: error: use of undeclared identifier 'orig'
+        syscall_fn_t orig = hooked_entries[i].orig;
+                     ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/hook/arm64/syscall_hook.o] Error 1
+  CC      drivers/kernelsu/infra/seccomp_cache.o
+In file included from /tmp/nwork/kernel/drivers/kernelsu/infra/event_queue.c:12:
+/tmp/nwork/kernel/drivers/kernelsu/infra/event_queue.h:58:1: error: unknown type name '__poll_t'
+__poll_t ksu_event_queue_poll(struct ksu_event_queue *queue, struct file *file, poll_table *wait);
+^
+/tmp/nwork/kernel/drivers/kernelsu/infra/event_queue.c:75:51: error: use of undeclared identifier 'EPOLLHUP'
+    wake_up_interruptible_poll(&queue->read_wait, EPOLLHUP | POLLHUP);
+                                                  ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/event_queue.c:93:51: error: use of undeclared identifier 'EPOLLHUP'
+    wake_up_interruptible_poll(&queue->read_wait, EPOLLHUP | POLLHUP);
+                                                  ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/event_queue.c:156:55: error: use of undeclared identifier 'EPOLLIN'
+        wake_up_interruptible_poll(&queue->read_wait, EPOLLIN | EPOLLRDNORM);
+                                                      ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/event_queue.c:156:65: error: use of undeclared identifier 'EPOLLRDNORM'
+        wake_up_interruptible_poll(&queue->read_wait, EPOLLIN | EPOLLRDNORM);
+                                                                ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/event_queue.c:177:51: error: use of undeclared identifier 'EPOLLIN'
+    wake_up_interruptible_poll(&queue->read_wait, EPOLLIN | EPOLLRDNORM);
+                                                  ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/event_queue.c:177:61: error: use of undeclared identifier 'EPOLLRDNORM'
+    wake_up_interruptible_poll(&queue->read_wait, EPOLLIN | EPOLLRDNORM);
+                                                            ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/event_queue.c:372:1: error: unknown type name '__poll_t'
+__poll_t ksu_event_queue_poll(struct ksu_event_queue *queue, struct file *file, poll_table *wait)
+^
+/tmp/nwork/kernel/drivers/kernelsu/infra/event_queue.c:374:5: error: use of undeclared identifier '__poll_t'
+    __poll_t mask = 0;
+    ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/event_queue.c:381:9: error: use of undeclared identifier 'mask'
+        mask |= POLLIN | POLLRDNORM;
+        ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/event_queue.c:384:9: error: use of undeclared identifier 'mask'
+        mask |= POLLHUP;
+        ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/event_queue.c:388:12: error: use of undeclared identifier 'mask'
+    return mask;
+           ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/event_queue.c:394:51: error: use of undeclared identifier 'EPOLLHUP'
+    wake_up_interruptible_poll(&queue->read_wait, EPOLLHUP | POLLHUP);
+                                                  ^
+13 errors generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/infra/event_queue.o] Error 1
+  CC      drivers/kernelsu/infra/su_mount_ns.o
+/tmp/nwork/kernel/drivers/kernelsu/infra/seccomp_cache.c:4:10: fatal error: 'linux/sched/task.h' file not found
+#include <linux/sched/task.h>
+         ^~~~~~~~~~~~~~~~~~~~
+/tmp/nwork/kernel/drivers/kernelsu/infra/file_wrapper.c:46:46: error: implicit declaration of function 'try_module_get' [-Werror,-Wimplicit-function-declaration]
+    const struct file_operations *new_fops = fops_get(&wrapper->ops);
+                                             ^
+/tmp/nwork/kernel/include/linux/fs.h:2152:14: note: expanded from macro 'fops_get'
+        (((fops) && try_module_get((fops)->owner) ? (fops) : NULL))
+                    ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/file_wrapper.c:47:5: error: implicit declaration of function 'module_put' [-Werror,-Wimplicit-function-declaration]
+    replace_fops(fp, new_fops);
+    ^
+/tmp/nwork/kernel/include/linux/fs.h:2163:3: note: expanded from macro 'replace_fops'
+                fops_put(__file->f_op); \
+                ^
+/tmp/nwork/kernel/include/linux/fs.h:2154:17: note: expanded from macro 'fops_put'
+        do { if (fops) module_put((fops)->owner); } while(0)
+                       ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/file_wrapper.c:104:24: error: no member named 'iopoll' in 'struct file_operations'
+    return orig->f_op->iopoll(kiocb, spin);
+           ~~~~~~~~~~  ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/file_wrapper.c:124:8: error: unknown type name '__poll_t'
+static __poll_t ksu_wrapper_poll(struct file *fp, struct poll_table_struct *pts)
+       ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/file_wrapper.c:316:23: error: use of undeclared identifier 'REMAP_FILE_DEDUP'
+    if (remap_flags & REMAP_FILE_DEDUP) {
+                      ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/file_wrapper.c:319:28: error: no member named 'remap_file_range' in 'struct file_operations'; did you mean 'copy_file_range'?
+        return orig->f_op->remap_file_range(file_in, pos_in, orig, pos_out, len, remap_flags);
+                           ^~~~~~~~~~~~~~~~
+                           copy_file_range
+/tmp/nwork/kernel/include/linux/fs.h:1767:12: note: 'copy_file_range' declared here
+        ssize_t (*copy_file_range)(struct file *, loff_t, struct file *,
+                  ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/file_wrapper.c:323:28: error: no member named 'remap_file_range' in 'struct file_operations'; did you mean 'copy_file_range'?
+        return orig->f_op->remap_file_range(orig, pos_in, file_out, pos_out, len, remap_flags);
+                           ^~~~~~~~~~~~~~~~
+                           copy_file_range
+/tmp/nwork/kernel/include/linux/fs.h:1767:12: note: 'copy_file_range' declared here
+        ssize_t (*copy_file_range)(struct file *, loff_t, struct file *,
+                  ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/file_wrapper.c:331:21: error: no member named 'fadvise' in 'struct file_operations'
+    if (orig->f_op->fadvise) {
+        ~~~~~~~~~~  ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/file_wrapper.c:332:28: error: no member named 'fadvise' in 'struct file_operations'
+        return orig->f_op->fadvise(orig, off1, off2, flags);
+               ~~~~~~~~~~  ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/file_wrapper.c:343:5: error: implicit declaration of function 'module_put' [-Werror,-Wimplicit-function-declaration]
+    fops_put(filp->f_op);
+    ^
+/tmp/nwork/kernel/include/linux/fs.h:2154:17: note: expanded from macro 'fops_put'
+        do { if (fops) module_put((fops)->owner); } while(0)
+                       ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/file_wrapper.c:366:12: error: no member named 'iopoll' in 'struct file_operations'; did you mean 'poll'?
+    p->ops.iopoll = fp->f_op->iopoll ? ksu_wrapper_iopoll : NULL;
+           ^~~~~~
+           poll
+/tmp/nwork/kernel/include/linux/fs.h:1744:17: note: 'poll' declared here
+        unsigned int (*poll) (struct file *, struct poll_table_struct *);
+                       ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/file_wrapper.c:366:31: error: no member named 'iopoll' in 'struct file_operations'; did you mean 'poll'?
+    p->ops.iopoll = fp->f_op->iopoll ? ksu_wrapper_iopoll : NULL;
+                              ^~~~~~
+                              poll
+/tmp/nwork/kernel/include/linux/fs.h:1744:17: note: 'poll' declared here
+        unsigned int (*poll) (struct file *, struct poll_table_struct *);
+                       ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/file_wrapper.c:378:12: error: no member named 'mmap_supported_flags' in 'struct file_operations'
+    p->ops.mmap_supported_flags = fp->f_op->mmap_supported_flags;
+    ~~~~~~ ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/file_wrapper.c:378:45: error: no member named 'mmap_supported_flags' in 'struct file_operations'
+    p->ops.mmap_supported_flags = fp->f_op->mmap_supported_flags;
+                                  ~~~~~~~~  ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/file_wrapper.c:397:12: error: no member named 'remap_file_range' in 'struct file_operations'; did you mean 'dedupe_file_range'?
+    p->ops.remap_file_range = fp->f_op->remap_file_range ? ksu_wrapper_remap_file_range : NULL;
+           ^~~~~~~~~~~~~~~~
+           dedupe_file_range
+/tmp/nwork/kernel/include/linux/fs.h:1771:12: note: 'dedupe_file_range' declared here
+        ssize_t (*dedupe_file_range)(struct file *, u64, u64, struct file *,
+                  ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/file_wrapper.c:397:41: error: no member named 'remap_file_range' in 'struct file_operations'; did you mean 'dedupe_file_range'?
+    p->ops.remap_file_range = fp->f_op->remap_file_range ? ksu_wrapper_remap_file_range : NULL;
+                                        ^~~~~~~~~~~~~~~~
+                                        dedupe_file_range
+/tmp/nwork/kernel/include/linux/fs.h:1771:12: note: 'dedupe_file_range' declared here
+        ssize_t (*dedupe_file_range)(struct file *, u64, u64, struct file *,
+                  ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/file_wrapper.c:398:12: error: no member named 'fadvise' in 'struct file_operations'
+    p->ops.fadvise = fp->f_op->fadvise ? ksu_wrapper_fadvise : NULL;
+    ~~~~~~ ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/file_wrapper.c:398:32: error: no member named 'fadvise' in 'struct file_operations'
+    p->ops.fadvise = fp->f_op->fadvise ? ksu_wrapper_fadvise : NULL;
+                     ~~~~~~~~  ^
+/tmp/nwork/kernel/drivers/kernelsu/infra/file_wrapper.c:454:13: error: implicit declaration of function 'security_inode_init_security_anon' [-Werror,-Wimplicit-function-declaration]
+    error = security_inode_init_security_anon(inode, &qname, context_inode);
+            ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/infra/file_wrapper.o] Error 1
+  CC      drivers/kernelsu/infra/symbol_resolver.o
+/tmp/nwork/kernel/drivers/kernelsu/infra/su_mount_ns.c:11:10: fatal error: 'linux/sched/task.h' file not found
+#include <linux/sched/task.h>
+         ^~~~~~~~~~~~~~~~~~~~
+1 error generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/infra/su_mount_ns.o] Error 1
+  CC      drivers/kernelsu/manager/apk_sign.o
+/tmp/nwork/kernel/drivers/kernelsu/infra/symbol_resolver.c:5:10: fatal error: 'linux/sched/signal.h' file not found
+#include <linux/sched/signal.h>
+         ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/infra/symbol_resolver.o] Error 1
+  CC      drivers/kernelsu/manager/pkg_observer.o
+1 error generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/infra/seccomp_cache.o] Error 1
+  CC      drivers/kernelsu/manager/throne_tracker.o
+/tmp/nwork/kernel/drivers/kernelsu/manager/pkg_observer.c:80:6: error: field designator 'handle_inode_event' does not refer to any field in type 'const struct fsnotify_ops'; did you mean 'handle_event'?
+    .handle_inode_event = ksu_handle_inode_event,
+     ^~~~~~~~~~~~~~~~~~
+     handle_event
+/tmp/nwork/kernel/include/linux/fsnotify_backend.h:95:8: note: 'handle_event' declared here
+        int (*handle_event)(struct fsnotify_group *group,
+              ^
+/tmp/nwork/kernel/drivers/kernelsu/manager/pkg_observer.c:80:27: error: incompatible function pointer types initializing 'int (*)(struct fsnotify_group *, struct inode *, struct fsnotify_mark *, struct fsnotify_mark *, u32, void *, int, const unsigned char *, u32)' (aka 'int (*)(struct fsnotify_group *, struct inode *, struct fsnotify_mark *, struct fsnotify_mark *, unsigned int, void *, int, const unsigned char *, unsigned int)') with an expression of type 'int (struct fsnotify_mark *, u32, struct inode *, struct inode *, const struct qstr *, u32)' (aka 'int (struct fsnotify_mark *, unsigned int, struct inode *, struct inode *, const struct qstr *, unsigned int)') [-Werror,-Wincompatible-function-pointer-types]
+    .handle_inode_event = ksu_handle_inode_event,
+                          ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/nwork/kernel/drivers/kernelsu/manager/pkg_observer.c:91:27: error: incompatible pointer types passing 'struct fsnotify_group *' to parameter of type 'void (*)(struct fsnotify_mark *)' [-Werror,-Wincompatible-pointer-types]
+    fsnotify_init_mark(m, g);
+                          ^
+/tmp/nwork/kernel/include/linux/fsnotify_backend.h:321:67: note: passing argument to parameter 'free_mark' here
+extern void fsnotify_init_mark(struct fsnotify_mark *mark, void (*free_mark)(struct fsnotify_mark *mark));
+                                                                  ^
+/tmp/nwork/kernel/drivers/kernelsu/manager/pkg_observer.c:94:9: error: implicit declaration of function 'fsnotify_add_inode_mark' [-Werror,-Wimplicit-function-declaration]
+    if (fsnotify_add_inode_mark(m, inode, 0)) {
+        ^
+/tmp/nwork/kernel/drivers/kernelsu/manager/pkg_observer.c:94:9: note: did you mean 'fsnotify_find_inode_mark'?
+/tmp/nwork/kernel/include/linux/fsnotify_backend.h:323:30: note: 'fsnotify_find_inode_mark' declared here
+extern struct fsnotify_mark *fsnotify_find_inode_mark(struct fsnotify_group *group, struct inode *inode);
+                             ^
+4 errors generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/manager/pkg_observer.o] Error 1
+  CC      drivers/kernelsu/extension/dynamic_manager.o
+  CC      drivers/kernelsu/extension/dynamic_sig_fallback.o
+  CC      drivers/kernelsu/policy/allowlist.o
+  CC      drivers/kernelsu/policy/app_profile.o
+  CC      drivers/kernelsu/policy/feature.o
+/tmp/nwork/kernel/drivers/kernelsu/policy/allowlist.c:16:10: fatal error: 'linux/compiler_types.h' file not found
+#include <linux/compiler_types.h>
+         ^~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/nwork/kernel/drivers/kernelsu/policy/app_profile.c:7:10: fatal error: 'linux/sched/user.h' file not found
+#include <linux/sched/user.h>
+         ^~~~~~~~~~~~~~~~~~~~
+  CC      drivers/kernelsu/extension/extension.o
+1 error generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/policy/app_profile.o] Error 1
+  CC      drivers/kernelsu/extension/cpu_spoof.o
+  CC      drivers/kernelsu/extension/umount_paths.o
+/tmp/nwork/kernel/drivers/kernelsu/extension/cpu_spoof.c:32:10: fatal error: 'vdso/datapage.h' file not found
+#include <vdso/datapage.h>
+         ^~~~~~~~~~~~~~~~~
+1 error generated.
+1 error generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/extension/cpu_spoof.o] Error 1
+  CC      drivers/kernelsu/extension/susfs_extension.o
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/policy/allowlist.o] Error 1
+  CC      drivers/kernelsu/extension/version_spoof.o
+  CC      drivers/kernelsu/runtime/boot_event.o
+  CC      drivers/kernelsu/runtime/ksud_integration.o
+  CC      drivers/kernelsu/infra/btf_parser.o
+  CC      drivers/kernelsu/selinux/inode.o
+  CC      drivers/kernelsu/selinux/selinux.o
+In file included from /tmp/nwork/kernel/drivers/kernelsu/runtime/ksud_integration.c:31:
+/tmp/nwork/kernel/drivers/kernelsu/hook/syscall_hook.h:11:8: error: unknown type name 'syscall_fn_t'
+extern syscall_fn_t *ksu_syscall_table;
+       ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/syscall_hook.h:42:37: error: unknown type name 'syscall_fn_t'
+void ksu_syscall_table_hook(int nr, syscall_fn_t fn, syscall_fn_t *old);
+                                    ^
+/tmp/nwork/kernel/drivers/kernelsu/hook/syscall_hook.h:42:54: error: unknown type name 'syscall_fn_t'
+void ksu_syscall_table_hook(int nr, syscall_fn_t fn, syscall_fn_t *old);
+                                                     ^
+/tmp/nwork/kernel/drivers/kernelsu/runtime/ksud_integration.c:141:9: error: implicit declaration of function 'strncpy_from_user_nofault' [-Werror,-Wimplicit-function-declaration]
+    if (strncpy_from_user_nofault(buf, p, buf_len) <= 0)
+        ^
+/tmp/nwork/kernel/drivers/kernelsu/runtime/ksud_integration.c:141:9: note: did you mean 'strncpy_from_user'?
+/tmp/nwork/kernel/arch/arm64/include/asm/uaccess.h:491:13: note: 'strncpy_from_user' declared here
+extern long strncpy_from_user(char *dest, const char __user *src, long count);
+            ^
+/tmp/nwork/kernel/drivers/kernelsu/runtime/ksud_integration.c:264:21: error: implicit declaration of function 'kvmalloc' [-Werror,-Wimplicit-function-declaration]
+    module_rc_buf = kvmalloc(fsize, GFP_KERNEL);
+                    ^
+/tmp/nwork/kernel/drivers/kernelsu/runtime/ksud_integration.c:264:21: note: did you mean 'kmalloc'?
+/tmp/nwork/kernel/include/linux/slab.h:478:30: note: 'kmalloc' declared here
+static __always_inline void *kmalloc(size_t size, gfp_t flags)
+                             ^
+/tmp/nwork/kernel/drivers/kernelsu/runtime/ksud_integration.c:608:14: error: implicit declaration of function 'copy_from_user_nofault' [-Werror,-Wimplicit-function-declaration]
+        if (!copy_from_user_nofault(&size, st_size_ptr, sizeof(long))) {
+             ^
+/tmp/nwork/kernel/drivers/kernelsu/runtime/ksud_integration.c:611:18: error: implicit declaration of function 'copy_to_user_nofault' [-Werror,-Wimplicit-function-declaration]
+            if (!copy_to_user_nofault(st_size_ptr, &new_size, sizeof(long))) {
+                 ^
+/tmp/nwork/kernel/drivers/kernelsu/runtime/ksud_integration.c:611:18: note: did you mean 'copy_from_user_nofault'?
+/tmp/nwork/kernel/drivers/kernelsu/runtime/ksud_integration.c:608:14: note: 'copy_from_user_nofault' declared here
+        if (!copy_from_user_nofault(&size, st_size_ptr, sizeof(long))) {
+             ^
+7 errors generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/runtime/ksud_integration.o] Error 1
+  CC      drivers/kernelsu/selinux/rules.o
+/tmp/nwork/kernel/drivers/kernelsu/selinux/selinux.c:36:12: error: implicit declaration of function 'selinux_cred' [-Werror,-Wimplicit-function-declaration]
+    tsec = selinux_cred(cred);
+           ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/selinux.c:41:13: error: implicit declaration of function 'security_secctx_to_secid' [-Werror,-Wimplicit-function-declaration]
+    error = security_secctx_to_secid(domain, strlen(domain), &sid);
+            ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/selinux.c:41:13: note: did you mean 'security_context_to_sid'?
+/tmp/nwork/kernel/security/selinux/include/security.h:161:5: note: 'security_context_to_sid' declared here
+int security_context_to_sid(const char *scontext, u32 scontext_len,
+    ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/selinux.c:75:5: error: use of undeclared identifier 'selinux_state'
+    selinux_state.enforcing = enforce;
+    ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/selinux.c:88:12: error: use of undeclared identifier 'selinux_state'
+    return selinux_state.enforcing;
+           ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/selinux.c:102:12: error: implicit declaration of function 'security_secid_to_secctx' [-Werror,-Wimplicit-function-declaration]
+    return security_secid_to_secctx(secid, &cp->context, &cp->len);
+           ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/selinux.c:102:12: note: did you mean '__security_secid_to_secctx'?
+/tmp/nwork/kernel/drivers/kernelsu/selinux/selinux.c:100:12: note: '__security_secid_to_secctx' declared here
+static int __security_secid_to_secctx(u32 secid, struct lsm_context *cp)
+           ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/selinux.c:106:5: error: implicit declaration of function 'security_release_secctx' [-Werror,-Wimplicit-function-declaration]
+    security_release_secctx(cp->context, cp->len);
+    ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/selinux.c:106:5: note: did you mean '__security_release_secctx'?
+/tmp/nwork/kernel/drivers/kernelsu/selinux/selinux.c:104:13: note: '__security_release_secctx' declared here
+static void __security_release_secctx(struct lsm_context *cp)
+            ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/selinux.c:122:11: error: implicit declaration of function 'security_secctx_to_secid' [-Werror,-Wimplicit-function-declaration]
+    err = security_secctx_to_secid(KERNEL_SU_CONTEXT, strlen(KERNEL_SU_CONTEXT), &cached_su_sid);
+          ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/selinux.c:173:47: error: implicit declaration of function 'selinux_cred' [-Werror,-Wimplicit-function-declaration]
+    const struct task_security_struct *tsec = selinux_cred(cred);
+                                              ^
+8 errors generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/selinux/selinux.o] Error 1
+  CC      drivers/kernelsu/selinux/sepolicy.o
+/tmp/nwork/kernel/drivers/kernelsu/selinux/inode.c:80:12: error: implicit declaration of function 'selinux_inode' [-Werror,-Wimplicit-function-declaration]
+    return selinux_inode(inode);
+           ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/inode.c:80:12: note: did you mean 'ksu_selinux_inode'?
+/tmp/nwork/kernel/drivers/kernelsu/selinux/inode.c:66:31: note: 'ksu_selinux_inode' declared here
+struct inode_security_struct *ksu_selinux_inode(const struct inode *inode)
+                              ^
+1 error generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/selinux/inode.o] Error 1
+  CC      drivers/kernelsu/sulog/event.o
+/tmp/nwork/kernel/drivers/kernelsu/sulog/event.c:5:10: fatal error: 'linux/minmax.h' file not found
+#include <linux/minmax.h>
+         ^~~~~~~~~~~~~~~~
+1 error generated.
+/tmp/nwork/kernel/drivers/kernelsu/selinux/rules.c:27:32: error: declaration of 'struct selinux_avc' will not be visible outside of this function [-Werror,-Wvisibility]
+extern int avc_ss_reset(struct selinux_avc *avc, u32 seqno);
+                               ^
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/sulog/event.o] Error 1
+  CC      drivers/kernelsu/sulog/fd.o
+/tmp/nwork/kernel/drivers/kernelsu/selinux/rules.c:37:31: error: use of undeclared identifier 'selinux_state'
+    struct selinux_avc *avc = selinux_state.avc;
+                              ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/rules.c:38:18: error: incompatible pointer types passing 'struct selinux_avc *' to parameter of type 'struct selinux_avc *' [-Werror,-Wincompatible-pointer-types]
+    avc_ss_reset(avc, seqno);
+                 ^~~
+/tmp/nwork/kernel/drivers/kernelsu/selinux/rules.c:27:45: note: passing argument to parameter 'avc' here
+extern int avc_ss_reset(struct selinux_avc *avc, u32 seqno);
+                                            ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/rules.c:40:39: error: use of undeclared identifier 'selinux_state'
+    selinux_status_update_policyload(&selinux_state, seqno);
+                                      ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/rules.c:54:17: error: use of undeclared identifier 'selinux_state'
+    mutex_lock(&selinux_state.policy_mutex);
+                ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/rules.c:56:41: error: use of undeclared identifier 'selinux_state'
+    old_pol = rcu_dereference_protected(selinux_state.policy, lockdep_is_held(&selinux_state.policy_mutex));
+                                        ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/rules.c:56:13: error: assigning to 'struct selinux_policy *' from incompatible type 'void'
+    old_pol = rcu_dereference_protected(selinux_state.policy, lockdep_is_held(&selinux_state.policy_mutex));
+            ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/nwork/kernel/drivers/kernelsu/selinux/rules.c:62:24: error: incomplete definition of type 'struct selinux_policy'
+        backup_sepolicy->sidtab = kzalloc(sizeof(*backup_sepolicy->sidtab), GFP_KERNEL);
+        ~~~~~~~~~~~~~~~^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.h:8:8: note: forward declaration of 'struct selinux_policy'
+struct selinux_policy *ksu_dup_sepolicy(struct selinux_policy *old_pol);
+       ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/rules.c:62:66: error: incomplete definition of type 'struct selinux_policy'
+        backup_sepolicy->sidtab = kzalloc(sizeof(*backup_sepolicy->sidtab), GFP_KERNEL);
+                                                  ~~~~~~~~~~~~~~~^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.h:8:8: note: forward declaration of 'struct selinux_policy'
+struct selinux_policy *ksu_dup_sepolicy(struct selinux_policy *old_pol);
+       ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/rules.c:63:29: error: incomplete definition of type 'struct selinux_policy'
+        if (!backup_sepolicy->sidtab) {
+             ~~~~~~~~~~~~~~~^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.h:8:8: note: forward declaration of 'struct selinux_policy'
+struct selinux_policy *ksu_dup_sepolicy(struct selinux_policy *old_pol);
+       ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/rules.c:68:59: error: incomplete definition of type 'struct selinux_policy'
+            int ret = policydb_load_isids(&backup_sepolicy->policydb, backup_sepolicy->sidtab);
+                                           ~~~~~~~~~~~~~~~^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.h:8:8: note: forward declaration of 'struct selinux_policy'
+struct selinux_policy *ksu_dup_sepolicy(struct selinux_policy *old_pol);
+       ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/rules.c:68:86: error: incomplete definition of type 'struct selinux_policy'
+            int ret = policydb_load_isids(&backup_sepolicy->policydb, backup_sepolicy->sidtab);
+                                                                      ~~~~~~~~~~~~~~~^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.h:8:8: note: forward declaration of 'struct selinux_policy'
+struct selinux_policy *ksu_dup_sepolicy(struct selinux_policy *old_pol);
+       ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/rules.c:71:38: error: incomplete definition of type 'struct selinux_policy'
+                kfree(backup_sepolicy->sidtab);
+                      ~~~~~~~~~~~~~~~^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.h:8:8: note: forward declaration of 'struct selinux_policy'
+struct selinux_policy *ksu_dup_sepolicy(struct selinux_policy *old_pol);
+       ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/rules.c:75:89: error: incomplete definition of type 'struct selinux_policy'
+                pr_info("backup sepolicy success! latest_granting=%d\n", backup_sepolicy->latest_granting);
+                                                                         ~~~~~~~~~~~~~~~^
+/tmp/nwork/kernel/include/linux/printk.h:284:34: note: expanded from macro 'pr_info'
+        printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+                                        ^~~~~~~~~~~
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.h:8:8: note: forward declaration of 'struct selinux_policy'
+struct selinux_policy *ksu_dup_sepolicy(struct selinux_policy *old_pol);
+       ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/rules.c:85:14: error: incomplete definition of type 'struct selinux_policy'
+    db = &pol->policydb;
+          ~~~^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.h:8:8: note: forward declaration of 'struct selinux_policy'
+struct selinux_policy *ksu_dup_sepolicy(struct selinux_policy *old_pol);
+       ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/rules.c:87:8: error: incomplete definition of type 'struct selinux_policy'
+    pol->latest_granting = old_pol->latest_granting + 1;
+    ~~~^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.h:8:8: note: forward declaration of 'struct selinux_policy'
+struct selinux_policy *ksu_dup_sepolicy(struct selinux_policy *old_pol);
+       ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/rules.c:87:35: error: incomplete definition of type 'struct selinux_policy'
+    pol->latest_granting = old_pol->latest_granting + 1;
+                           ~~~~~~~^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.h:8:8: note: forward declaration of 'struct selinux_policy'
+struct selinux_policy *ksu_dup_sepolicy(struct selinux_policy *old_pol);
+       ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/rules.c:88:45: error: incomplete definition of type 'struct selinux_policy'
+    if (!ksu_set_original_types(db, &old_pol->policydb, pol->latest_granting))
+                                     ~~~~~~~^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.h:8:8: note: forward declaration of 'struct selinux_policy'
+struct selinux_policy *ksu_dup_sepolicy(struct selinux_policy *old_pol);
+       ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/rules.c:88:60: error: incomplete definition of type 'struct selinux_policy'
+    if (!ksu_set_original_types(db, &old_pol->policydb, pol->latest_granting))
+                                                        ~~~^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.h:8:8: note: forward declaration of 'struct selinux_policy'
+struct selinux_policy *ksu_dup_sepolicy(struct selinux_policy *old_pol);
+       ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/selinux/rules.o] Error 1
+  CC      drivers/kernelsu/supercall/dispatch.o
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:170:16: error: assigning to 'struct avtab_node *' from incompatible type 'struct flex_array'
+        for (n = db->te_avtab.htable[i]; n; prev = n, n = n->next) {
+               ^ ~~~~~~~~~~~~~~~~~~~~~~
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:177:40: error: assigning to 'struct flex_array' from incompatible type 'struct avtab_node *'
+                db->te_avtab.htable[i] = n->next;
+                                       ^ ~~~~~~~
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:190:31: error: assigning to 'struct flex_array' from incompatible type 'struct avtab_node *'
+            removed.htable[0] = n;
+                              ^ ~
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:574:31: error: variable has incomplete type 'struct filename_trans_key'
+    struct filename_trans_key key;
+                              ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:550:12: note: forward declaration of 'struct filename_trans_key'
+    struct filename_trans_key *new_key = NULL;
+           ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:581:42: error: implicit declaration of function 'policydb_filenametr_search' [-Werror,-Wimplicit-function-declaration]
+    struct filename_trans_datum *trans = policydb_filenametr_search(db, &key);
+                                         ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:583:37: error: no member named 'stypes' in 'struct filename_trans_datum'; did you mean 'otype'?
+        if (ebitmap_get_bit(&trans->stypes, src->value - 1)) {
+                                    ^~~~~~
+                                    otype
+/tmp/nwork/kernel/security/selinux/ss/policydb.h:103:6: note: 'otype' declared here
+        u32 otype;              /* expected of new object */
+            ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:591:24: error: no member named 'next' in 'struct filename_trans_datum'
+        trans = trans->next;
+                ~~~~~  ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:600:62: error: invalid application of 'sizeof' to an incomplete type 'struct filename_trans_key'
+        new_key = (struct filename_trans_key *)kzalloc(sizeof(*new_key), GFP_KERNEL);
+                                                             ^~~~~~~~~~
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:550:12: note: forward declaration of 'struct filename_trans_key'
+    struct filename_trans_key *new_key = NULL;
+           ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:606:16: error: incomplete definition of type 'struct filename_trans_key'
+        new_key->name = kstrdup(key.name, GFP_KERNEL);
+        ~~~~~~~^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:550:12: note: forward declaration of 'struct filename_trans_key'
+    struct filename_trans_key *new_key = NULL;
+           ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:607:21: error: incomplete definition of type 'struct filename_trans_key'
+        if (!new_key->name) {
+             ~~~~~~~^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:550:12: note: forward declaration of 'struct filename_trans_key'
+    struct filename_trans_key *new_key = NULL;
+           ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:611:16: error: no member named 'next' in 'struct filename_trans_datum'
+        trans->next = last;
+        ~~~~~  ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:613:66: error: use of undeclared identifier 'filenametr_key_params'
+        rc = hashtab_insert(&db->filename_trans, new_key, trans, filenametr_key_params);
+                                                                 ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:620:9: error: no member named 'compat_filename_trans_count' in 'struct policydb'
+    db->compat_filename_trans_count++;
+    ~~  ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:621:36: error: no member named 'stypes' in 'struct filename_trans_datum'; did you mean 'otype'?
+    return ebitmap_set_bit(&trans->stypes, src->value - 1, 1) == 0;
+                                   ^~~~~~
+                                   otype
+/tmp/nwork/kernel/security/selinux/ss/policydb.h:103:6: note: 'otype' declared here
+        u32 otype;              /* expected of new object */
+            ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:624:18: error: incomplete definition of type 'struct filename_trans_key'
+    kfree(new_key->name);
+          ~~~~~~~^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:550:12: note: forward declaration of 'struct filename_trans_key'
+    struct filename_trans_key *new_key = NULL;
+           ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:653:12: error: implicit declaration of function 'kvmalloc' [-Werror,-Wimplicit-function-declaration]
+    newp = kvmalloc(newsize, flags);
+           ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:702:86: error: no member named 'type_val_to_struct' in 'struct policydb'; did you mean 'role_val_to_struct'?
+        db->type_val_to_struct, sizeof(*db->type_val_to_struct) * value, sizeof(*db->type_val_to_struct) * (value - 1));
+                                                                                     ^~~~~~~~~~~~~~~~~~
+                                                                                     role_val_to_struct
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:660:70: note: expanded from macro 'ksu_kvrealloc'
+#define ksu_kvrealloc(p, new_size, old_size) ksu_kvrealloc_compat(p, old_size, new_size, GFP_KERNEL)
+                                                                     ^
+/tmp/nwork/kernel/security/selinux/ss/policydb.h:247:22: note: 'role_val_to_struct' declared here
+        struct role_datum **role_val_to_struct;
+                            ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:702:45: error: no member named 'type_val_to_struct' in 'struct policydb'; did you mean 'role_val_to_struct'?
+        db->type_val_to_struct, sizeof(*db->type_val_to_struct) * value, sizeof(*db->type_val_to_struct) * (value - 1));
+                                            ^~~~~~~~~~~~~~~~~~
+                                            role_val_to_struct
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:660:80: note: expanded from macro 'ksu_kvrealloc'
+#define ksu_kvrealloc(p, new_size, old_size) ksu_kvrealloc_compat(p, old_size, new_size, GFP_KERNEL)
+                                                                               ^
+/tmp/nwork/kernel/security/selinux/ss/policydb.h:247:22: note: 'role_val_to_struct' declared here
+        struct role_datum **role_val_to_struct;
+                            ^
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:702:13: error: no member named 'type_val_to_struct' in 'struct policydb'; did you mean 'role_val_to_struct'?
+        db->type_val_to_struct, sizeof(*db->type_val_to_struct) * value, sizeof(*db->type_val_to_struct) * (value - 1));
+            ^~~~~~~~~~~~~~~~~~
+            role_val_to_struct
+/tmp/nwork/kernel/drivers/kernelsu/selinux/sepolicy.c:660:67: note: expanded from macro 'ksu_kvrealloc'
+#define ksu_kvrealloc(p, new_size, old_size) ksu_kvrealloc_compat(p, old_size, new_size, GFP_KERNEL)
+                                                                  ^
+/tmp/nwork/kernel/security/selinux/ss/policydb.h:247:22: note: 'role_val_to_struct' declared here
+        struct role_datum **role_val_to_struct;
+                            ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/selinux/sepolicy.o] Error 1
+  CC      drivers/kernelsu/supercall/perm.o
+In file included from /tmp/nwork/kernel/drivers/kernelsu/sulog/fd.c:10:
+/tmp/nwork/kernel/drivers/kernelsu/infra/event_queue.h:58:1: error: unknown type name '__poll_t'
+__poll_t ksu_event_queue_poll(struct ksu_event_queue *queue, struct file *file, poll_table *wait);
+^
+In file included from /tmp/nwork/kernel/drivers/kernelsu/sulog/fd.c:12:
+/tmp/nwork/kernel/drivers/kernelsu/sulog/event.h:4:10: fatal error: 'linux/compiler_types.h' file not found
+#include <linux/compiler_types.h>
+         ^~~~~~~~~~~~~~~~~~~~~~~~
+2 errors generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/sulog/fd.o] Error 1
+  CC      drivers/kernelsu/supercall/supercall.o
+In file included from /tmp/nwork/kernel/drivers/kernelsu/supercall/dispatch.c:27:
+/tmp/nwork/kernel/drivers/kernelsu/sulog/event.h:4:10: fatal error: 'linux/compiler_types.h' file not found
+#include <linux/compiler_types.h>
+         ^~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/supercall/dispatch.o] Error 1
+  CC      drivers/kernelsu/feature/adb_root.o
+  CC      drivers/kernelsu/feature/selinux_hide.o
+/tmp/nwork/kernel/drivers/kernelsu/supercall/supercall.c:134:45: error: use of undeclared identifier 'TWA_RESUME'
+        if (task_work_add(current, &tw->cb, TWA_RESUME)) {
+                                            ^
+1 error generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/supercall/supercall.o] Error 1
+  CC      drivers/kernelsu/feature/shell_su_adb_only.o
+  CC      drivers/kernelsu/feature/uts_spoof.o
+  CC      drivers/kernelsu/feature/avc_spoof.o
+  CC      drivers/kernelsu/extension/kpm.o
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:115:33: error: implicit declaration of function 'current_sid' [-Werror,-Wimplicit-function-declaration]
+        ksu_avc_has_perm_compat(current_sid(), SECINITSID_SECURITY, SECCLASS_SECURITY, SECURITY__CHECK_CONTEXT, NULL);
+                                ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:115:33: note: did you mean 'current_time'?
+/tmp/nwork/kernel/include/linux/fs.h:1509:24: note: 'current_time' declared here
+extern struct timespec current_time(struct inode *inode);
+                       ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:115:9: error: use of undeclared identifier 'selinux_state'
+        ksu_avc_has_perm_compat(current_sid(), SECINITSID_SECURITY, SECCLASS_SECURITY, SECURITY__CHECK_CONTEXT, NULL);
+        ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:93:52: note: expanded from macro 'ksu_avc_has_perm_compat'
+#define ksu_avc_has_perm_compat(...) avc_has_perm(&selinux_state, __VA_ARGS__)
+                                                   ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:154:38: error: implicit declaration of function 'current_sid' [-Werror,-Wimplicit-function-declaration]
+    length = ksu_avc_has_perm_compat(current_sid(), SECINITSID_SECURITY, SECCLASS_SECURITY, SECURITY__COMPUTE_AV, NULL);
+                                     ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:154:14: error: use of undeclared identifier 'selinux_state'
+    length = ksu_avc_has_perm_compat(current_sid(), SECINITSID_SECURITY, SECCLASS_SECURITY, SECURITY__COMPUTE_AV, NULL);
+             ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:93:52: note: expanded from macro 'ksu_avc_has_perm_compat'
+#define ksu_avc_has_perm_compat(...) avc_has_perm(&selinux_state, __VA_ARGS__)
+                                                   ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:209:12: error: implicit declaration of function 'selinux_cred' [-Werror,-Wimplicit-function-declaration]
+    tsec = selinux_cred(cred);
+           ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:253:17: error: implicit declaration of function 'current_sid' [-Werror,-Wimplicit-function-declaration]
+    u32 mysid = current_sid(), sid = 0, tmp_sid, ptsid;
+                ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/avc_spoof.c:55:9: error: a parameter list without types is only allowed in a function definition
+        pr_info_ratelimited("avc_spoof: replace tsid %u with %u\n", *tsid, priv_app_sid);
+        ^
+/tmp/nwork/kernel/include/linux/printk.h:418:2: note: expanded from macro 'pr_info_ratelimited'
+        printk_ratelimited(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+        ^
+/tmp/nwork/kernel/include/linux/printk.h:393:32: note: expanded from macro 'printk_ratelimited'
+        static DEFINE_RATELIMIT_STATE(_rs,                              \
+                                      ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/avc_spoof.c:55:9: error: function declared in block scope cannot have 'static' storage class
+/tmp/nwork/kernel/include/linux/printk.h:418:2: note: expanded from macro 'pr_info_ratelimited'
+        printk_ratelimited(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+        ^
+/tmp/nwork/kernel/include/linux/printk.h:393:2: note: expanded from macro 'printk_ratelimited'
+        static DEFINE_RATELIMIT_STATE(_rs,                              \
+        ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/avc_spoof.c:55:9: error: implicit declaration of function '__ratelimit' [-Werror,-Wimplicit-function-declaration]
+/tmp/nwork/kernel/include/linux/printk.h:418:2: note: expanded from macro 'pr_info_ratelimited'
+        printk_ratelimited(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+        ^
+/tmp/nwork/kernel/include/linux/printk.h:397:6: note: expanded from macro 'printk_ratelimited'
+        if (__ratelimit(&_rs))                                          \
+            ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:257:13: error: use of undeclared identifier 'selinux_state'
+    error = ksu_avc_has_perm_compat(mysid, mysid, SECCLASS_PROCESS, PROCESS__SETCURRENT, NULL);
+            ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:93:52: note: expanded from macro 'ksu_avc_has_perm_compat'
+#define ksu_avc_has_perm_compat(...) avc_has_perm(&selinux_state, __VA_ARGS__)
+                                                   ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:289:12: error: implicit declaration of function 'selinux_cred' [-Werror,-Wimplicit-function-declaration]
+    tsec = selinux_cred(new);
+           ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/avc_spoof.c:55:9: error: use of undeclared identifier '_rs'
+/tmp/nwork/kernel/include/linux/printk.h:418:2: note: expanded from macro 'pr_info_ratelimited'
+        printk_ratelimited(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+        ^
+/tmp/nwork/kernel/include/linux/printk.h:397:19: note: expanded from macro 'printk_ratelimited'
+        if (__ratelimit(&_rs))                                          \
+                         ^
+4 errors generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:340: drivers/kernelsu/feature/avc_spoof.o] Error 1
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:295:17: error: use of undeclared identifier 'selinux_state'
+        error = ksu_security_bounded_transition_compat(tsec->sid, sid);
+                ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:94:82: note: expanded from macro 'ksu_security_bounded_transition_compat'
+#define ksu_security_bounded_transition_compat(...) security_bounded_transition(&selinux_state, __VA_ARGS__)
+                                                                                 ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:301:13: error: use of undeclared identifier 'selinux_state'
+    error = ksu_avc_has_perm_compat(tsec->sid, sid, SECCLASS_PROCESS, PROCESS__DYNTRANSITION, NULL);
+            ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:93:52: note: expanded from macro 'ksu_avc_has_perm_compat'
+#define ksu_avc_has_perm_compat(...) avc_has_perm(&selinux_state, __VA_ARGS__)
+                                                   ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:309:17: error: use of undeclared identifier 'selinux_state'
+        error = ksu_avc_has_perm_compat(ptsid, sid, SECCLASS_PROCESS, PROCESS__PTRACE, NULL);
+                ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:93:52: note: expanded from macro 'ksu_avc_has_perm_compat'
+#define ksu_avc_has_perm_compat(...) avc_has_perm(&selinux_state, __VA_ARGS__)
+                                                   ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:345:15: error: implicit declaration of function 'current_sid' [-Werror,-Wimplicit-function-declaration]
+    u32 sid = current_sid(), newsid, backup_sid;
+              ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:352:68: error: use of undeclared identifier 'CAP_OPT_NOAUDIT'
+    if (!cap_capable(current_cred(), &init_user_ns, CAP_MAC_ADMIN, CAP_OPT_NOAUDIT))
+                                                                   ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:377:10: error: use of undeclared identifier 'selinux_state'
+    rc = ksu_avc_has_perm_compat(sid, isec->sid, isec->sclass, FILE__RELABELFROM, &ad);
+         ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:93:52: note: expanded from macro 'ksu_avc_has_perm_compat'
+#define ksu_avc_has_perm_compat(...) avc_has_perm(&selinux_state, __VA_ARGS__)
+                                                   ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:396:30: error: implicit declaration of function 'audit_context' [-Werror,-Wimplicit-function-declaration]
+        ab = audit_log_start(audit_context(), GFP_ATOMIC, AUDIT_SELINUX_ERR);
+                             ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:396:30: note: did you mean 'put_io_context'?
+/tmp/nwork/kernel/include/linux/iocontext.h:146:6: note: 'put_io_context' declared here
+void put_io_context(struct io_context *ioc);
+     ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:406:10: error: use of undeclared identifier 'selinux_state'
+    rc = ksu_avc_has_perm_compat(sid, newsid, isec->sclass, FILE__RELABELTO, &ad);
+         ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:93:52: note: expanded from macro 'ksu_avc_has_perm_compat'
+#define ksu_avc_has_perm_compat(...) avc_has_perm(&selinux_state, __VA_ARGS__)
+                                                   ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:409:10: error: use of undeclared identifier 'selinux_state'
+    rc = ksu_security_validate_transition_compat(isec->sid, newsid, sid, isec->sclass);
+         ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:95:84: note: expanded from macro 'ksu_security_validate_transition_compat'
+#define ksu_security_validate_transition_compat(...) security_validate_transition(&selinux_state, __VA_ARGS__)
+                                                                                   ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:412:12: error: use of undeclared identifier 'selinux_state'
+    return ksu_avc_has_perm_compat(newsid, sbsec->sid, SECCLASS_FILESYSTEM, FILESYSTEM__ASSOCIATE, &ad);
+           ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:93:52: note: expanded from macro 'ksu_avc_has_perm_compat'
+#define ksu_avc_has_perm_compat(...) avc_has_perm(&selinux_state, __VA_ARGS__)
+                                                   ^
+/tmp/nwork/kernel/drivers/kernelsu/feature/selinux_hide.c:448:17: error: use of undeclared identifier 'selinux_state'
+    mutex_lock(&selinux_state.status_lock);
+                ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.
+make[2]: *** [/tmp/nwork/kernel/scripts/Makefile.build:339: drivers/kernelsu/feature/selinux_hide.o] Error 1
+make[2]: Target '__build' not remade because of errors.
+make[1]: *** [/tmp/nwork/kernel/Makefile:1819: drivers/kernelsu/] Error 2
+make: *** [Makefile:152: sub-make] Error 2
+make: Target 'drivers/kernelsu/' not remade because of errors.
+make: Leaving directory '/tmp/nwork/kernel'
