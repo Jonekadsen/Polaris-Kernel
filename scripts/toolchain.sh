@@ -8,4 +8,7 @@ if [[ ! -d $path/.git ]]; then
 fi
 git -C "$path" sparse-checkout set clang linaro-gcc-4.9
 git -C "$path" checkout --detach "$sha"
+# The cache stores only .git, so HEAD may already match while files are absent.
+git -C "$path" restore --source="$sha" --worktree -- .
+git -C "$path" diff --quiet HEAD
 test "$(git -C "$path" rev-parse HEAD)" = "$sha"
