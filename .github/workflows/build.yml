@@ -1,14 +1,10 @@
-name: Polaris
+name: Polaris Nova
 on:
   push:
-    branches: [baseline-4.9.186]
+    branches: [sukisu-4.9.186]
     paths-ignore: ['docs/**', '*.md']
   workflow_dispatch:
     inputs:
-      prerelease:
-        description: 创建未经真机验证的实验预发布
-        type: boolean
-        default: false
       mode:
         type: choice
         options: [Release, Debug]
@@ -49,6 +45,7 @@ jobs:
             dpkg-query -W >dist/packages.txt
             shellcheck scripts/*.sh patches/*/*.sh
             bash scripts/build.sh
+            cat dist/image.json
             cat dist/manifest.json
             cat dist/SHA256SUMS
             tar -tzf dist/modules.tar.gz
@@ -56,30 +53,7 @@ jobs:
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
-          name: polaris-4.9.186-ksu-${{ github.run_id }}-${{ github.run_attempt }}
+          name: polaris-4.9.186-nova-${{ github.run_id }}-${{ github.run_attempt }}
           path: dist/
           include-hidden-files: true
           if-no-files-found: error
-  publish:
-    if: github.event_name == 'workflow_dispatch' && inputs.prerelease && github.ref == 'refs/heads/main'
-    needs: build
-    runs-on: ubuntu-22.04
-    permissions:
-      contents: write
-      actions: read
-    steps:
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
-        with:
-          name: polaris-4.9.186-ksu-${{ github.run_id }}-${{ github.run_attempt }}
-          path: package
-      - name: 发布实验基线
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cd package
-          sha256sum -c SHA256SUMS
-          tar -czf ../polaris-evidence.tar.gz .config *.log *.txt *.lock *.map *.symvers *.diff *.json
-          gh release create "polaris-4.9.186-ksu-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
-            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --notes "实验基线，仅通过编译检查。未经真机测试，Boot 容量及 vendor 兼容性未知。源码与复现说明见该标签的 sources.lock 和 README。" \
-            ./*.zip Image.gz-dtb SHA256SUMS manifest.json modules.tar.gz ../polaris-evidence.tar.gz

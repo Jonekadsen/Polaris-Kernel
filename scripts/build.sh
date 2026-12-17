@@ -4,7 +4,7 @@ export WORK=${WORK:-"$PWD/.work"}
 mkdir -p "$WORK" dist
 stage=环境
 trap 'echo "失败阶段 $stage 行 $LINENO" >&2; if test -f "$WORK/out/.config"; then cp "$WORK/out/.config" dist/; fi' ERR
-echo "运行器 ${RUNNER_NAME:-local} 方案 polaris 4.9.186 KernelSU v0.9.5 Nova 未启用 获取→配置→编译→检查→打包"
+echo "运行器 ${RUNNER_NAME:-local} 方案 polaris 4.9.186 SukiSU Nova builtin-new 5a3ec414 获取→配置→编译→检查→打包"
 cat /etc/os-release
 lscpu
 free -h
@@ -16,7 +16,6 @@ while read -r name repo _branch sha; do
   if [[ ! -d $path/.git ]]; then
     git init -q "$path"
     depth=(--depth=1)
-    if [[ $name == ks ]]; then depth=(); fi
     git -C "$path" fetch "${depth[@]}" "https://github.com/$repo.git" "$sha"
     git -C "$path" checkout --detach "$sha"
   fi
@@ -24,6 +23,14 @@ while read -r name repo _branch sha; do
   git -C "$path" diff --quiet HEAD
 done <sources.lock
 stage=补丁
+for spec in kernel:remove-legacy nova:offline; do
+  patch=nova/${spec#*:}.patch
+  git -C "$WORK/${spec%:*}" apply --check "$PWD/$patch"
+  git -C "$WORK/${spec%:*}" apply "$PWD/$patch"
+  sha256sum "$patch" >>dist/patches.txt
+done
+test ! -e "$WORK/ks"
+test ! -e "$WORK/kernel/KernelSU"
 for patch in patches/*.patch; do
   [[ -f $patch ]] || continue
   git -C "$WORK/kernel" apply --check "$PWD/$patch"

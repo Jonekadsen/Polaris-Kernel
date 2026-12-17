@@ -1,0 +1,141 @@
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -1671,9 +1671,6 @@
+ 	return ret;
+ }
+ 
+-extern int ksu_handle_execveat(int *fd, struct filename **filename_ptr, void *argv,
+-			void *envp, int *flags);
+-
+ /*
+  * sys_execve() executes a new program.
+  */
+@@ -1687,8 +1684,6 @@
+ 	struct file *file;
+ 	struct files_struct *displaced;
+ 	int retval;
+-
+-        ksu_handle_execveat(&fd, &filename, &argv, &envp, &flags);
+ 
+ 	if (IS_ERR(filename))
+ 		return PTR_ERR(filename);
+--- a/fs/open.c
++++ b/fs/open.c
+@@ -355,9 +355,6 @@
+ 	return error;
+ }
+ 
+-extern int ksu_handle_faccessat(int *dfd, const char __user **filename_user, int *mode,
+-			        int *flags);
+-
+ /*
+  * access() needs to use the real uid/gid, not the effective uid/gid.
+  * We do this by temporarily clearing all FS-related capabilities and
+@@ -372,8 +369,6 @@
+ 	struct vfsmount *mnt;
+ 	int res;
+ 	unsigned int lookup_flags = LOOKUP_FOLLOW;
+-
+-        ksu_handle_faccessat(&dfd, &filename, &mode, NULL);
+ 
+ 	if (mode & ~S_IRWXO)	/* where's F_OK, X_OK, W_OK, R_OK? */
+ 		return -EINVAL;
+--- a/fs/read_write.c
++++ b/fs/read_write.c
+@@ -447,14 +447,9 @@
+ 	return ret;
+ }
+ 
+-extern int ksu_handle_vfs_read(struct file **file_ptr, char __user **buf_ptr,
+-			size_t *count_ptr, loff_t **pos);
+-
+ ssize_t __vfs_read(struct file *file, char __user *buf, size_t count,
+ 		   loff_t *pos)
+ {
+-        ksu_handle_vfs_read(&file, &buf, &count, &pos);
+-
+ 	if (file->f_op->read)
+ 		return file->f_op->read(file, buf, count, pos);
+ 	else if (file->f_op->read_iter)
+--- a/fs/stat.c
++++ b/fs/stat.c
+@@ -87,16 +87,12 @@
+ }
+ EXPORT_SYMBOL(vfs_fstat);
+ 
+-extern int ksu_handle_stat(int *dfd, const char __user **filename_user, int *flags);
+-
+ int vfs_fstatat(int dfd, const char __user *filename, struct kstat *stat,
+ 		int flag)
+ {
+ 	struct path path;
+ 	int error = -EINVAL;
+ 	unsigned int lookup_flags = 0;
+-
+-        ksu_handle_stat(&dfd, &filename, &flag);
+ 
+ 	if ((flag & ~(AT_SYMLINK_NOFOLLOW | AT_NO_AUTOMOUNT |
+ 		      AT_EMPTY_PATH)) != 0)
+--- a/drivers/input/input.c
++++ b/drivers/input/input.c
+@@ -433,15 +433,13 @@
+ 	return disposition;
+ }
+ 
+-extern int ksu_handle_input_handle_event(unsigned int *type, unsigned int *code, int *value);
+-
+ static void input_handle_event(struct input_dev *dev,
+ 			       unsigned int type, unsigned int code, int value)
+ {
+ 	int disposition = input_get_disposition(dev, type, code, &value);
+-        ksu_handle_input_handle_event(&type, &code, &value);
+ 
+ 	if (disposition != INPUT_IGNORE_EVENT && type != EV_SYN)
++		add_input_randomness(type, code, value);
+ 
+ 	if ((disposition & INPUT_PASS_TO_DEVICE) && dev->event)
+ 		dev->event(dev, type, code, value);
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -214,7 +214,7 @@
+ /*
+  * get the subjective security ID of the current task
+  */
+-u32 current_sid(void)
++static inline u32 current_sid(void)
+ {
+ 	const struct task_security_struct *tsec = current_security();
+ 
+@@ -2302,31 +2302,15 @@
+ 			    const struct task_security_struct *old_tsec,
+ 			    const struct task_security_struct *new_tsec)
+ {
+-        static u32 ksu_sid;
+-	char *secdata;
+ 	int nnp = (bprm->unsafe & LSM_UNSAFE_NO_NEW_PRIVS);
+ 	int nosuid = !mnt_may_suid(bprm->file->f_path.mnt);
+-	int rc,error;
+-	u32 seclen;
++	int rc;
+ 
+ 	if (!nnp && !nosuid)
+ 		return 0; /* neither NNP nor nosuid */
+ 
+ 	if (new_tsec->sid == old_tsec->sid)
+ 		return 0; /* No change in credentials */
+-
+-        if(!ksu_sid){
+-		security_secctx_to_secid("u:r:su:s0", strlen("u:r:su:s0"), &ksu_sid);
+-	}
+-	error = security_secid_to_secctx(old_tsec->sid, &secdata, &seclen);
+-	if (!error) {
+-		rc = strcmp("u:r:init:s0",secdata);
+-		security_release_secctx(secdata, seclen);
+-		if(rc == 0 && new_tsec->sid == ksu_sid){
+-			return 0;
+-		}
+-	}
+-
+ 
+ 	/*
+ 	 * The only transitions we permit under NNP or nosuid
