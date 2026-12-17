@@ -8,7 +8,7 @@ def inspect(data):
     image = stream.decompress(data)
     if not stream.eof or image[56:60] != b'ARM\x64':
         raise ValueError('ARM64/gzip 格式错误')
-    version = re.search(rb'Linux version 4\.9\.186[^\0\n]+', image).group().decode()
+    version = re.search(rb'Linux version 4\.9\.(?:186|337)[^\0\n]+', image).group().decode()
     start = image.index(b'IKCFG_ST\x1f\x8b') + 8
     config = zlib.decompress(image[start:],31)
     if b'CONFIG_KSU=y\n' not in config:

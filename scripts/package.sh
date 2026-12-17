@@ -2,12 +2,13 @@
 set -euo pipefail
 out=$WORK/out
 dest=$PWD/dist
-name=polaris-4.9.186-Nova-builtin-5a3ec414-$(date -u +%Y%m%d)-experimental
+name=polaris-4.9.337-Nova-builtin-5a3ec414-$(date -u +%Y%m%d)-experimental
 cp "$out"/{.config,System.map,Module.symvers} dist/
 python3 scripts/order.py "$out/arch/arm64/boot/Image.gz-dtb" dist/Image.gz-dtb
 cp sources.lock dist/
+grep -q '^4\.9\.337' "$out/include/config/kernel.release"
 touch dist/patches.txt
-cmp configs/nova.config dist/.config
+cmp configs/nova-337.config dist/.config
 diff -u configs/reference.config dist/.config >dist/config.diff || test "$?" -eq 1
 grep -q ' kernelsu_init$' dist/System.map
 python3 scripts/check-nova.py

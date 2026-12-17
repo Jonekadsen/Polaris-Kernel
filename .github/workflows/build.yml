@@ -1,7 +1,7 @@
 name: Polaris Nova
 on:
   push:
-    branches: [sukisu-4.9.186]
+    branches: [sukisu-4.9.337]
     paths-ignore: ['docs/**', '*.md']
   workflow_dispatch:
     inputs:
@@ -53,7 +53,7 @@ jobs:
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
-          name: polaris-4.9.186-nova-${{ github.run_id }}-${{ github.run_attempt }}
+          name: polaris-4.9.337-nova-${{ github.run_id }}-${{ github.run_attempt }}
           path: dist/
           include-hidden-files: true
           if-no-files-found: error

@@ -1,4 +1,5 @@
-kernel Xiaomi-sdm845-KSU/Xiaomi_Kernel_OpenSource-sdm845 88-zstd 15c050e0f77353ea4075db01aaebc82cd1d6de47
+kernel unknownbaka/utopia_kernel_polaris main 06fb67f9e75034ea04e2c01f22e51c0dc78727f6
+vendor Xiaomi-sdm845-KSU/Xiaomi_Kernel_OpenSource-sdm845 88-zstd 15c050e0f77353ea4075db01aaebc82cd1d6de47
 tc Xiaomi-sdm845-KSU/android-kernel-tools clang13 0c5e25fa45cddbffed8913e427736436216fe3ef
 ak Xiaomi-sdm845-KSU/AnyKernel3 master d11a0e844f67a051b9dd5ec611b0cb446d1fa656
 nova SukiSU-Nova/SukiSU-Nova builtin-new 5a3ec4145059ed2c4f22c70a16a28a616e104c33

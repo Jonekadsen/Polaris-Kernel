@@ -12,7 +12,7 @@ for line in Path('sources.lock').read_text().splitlines():
     key,repo,branch,commit = line.split()
     sources[key] = dict(repo='https://github.com/'+repo,branch=branch,commit=commit)
 info = dict(date=datetime.datetime.now(datetime.timezone.utc).isoformat(),
-            device='polaris',linux='4.9.186',status='experimental',nova=dict(sources['nova'],version='3.0.0 builtin-new',code=30007),
+            device='polaris',linux='4.9.337',status='experimental',nova=dict(sources['nova'],version='3.0.0 builtin-new',code=30007),
             sources=sources,run=os.getenv('GITHUB_RUN_ID'), version=new['version'],
             features=['SukiSU Nova'],config=new['config'],
             same={k:ref[k]==new[k] for k in ref},
